@@ -1,0 +1,35 @@
+import { CATEGORIES } from "../data.js";
+
+export const SITE = {
+  name: "Nouvelles News",
+  url: "https://nouvelles-news.web.app",
+  email: "nouvellesnews004@gmail.com", // replace with your public contact email
+  updated: "November 25, 2026",
+  year: "2026",
+};
+
+// Paste each account's full address between the quotes. Empty ones stay hidden.
+export const SOCIAL = [
+  { label: "Facebook", url: "" },
+  { label: "X", url: "" },
+  { label: "Instagram", url: "" },
+  { label: "TikTok", url: "" },
+  { label: "YouTube", url: "" },
+  { label: "Telegram", url: "" },
+  { label: "WhatsApp", url: "" },
+];
+
+export const activeSocial = () =>
+  SOCIAL.filter((s) => s.url && s.url.startsWith("http"));
+
+export const MAIN_LINKS = [
+  { label: "Home", href: "/" },
+  ...CATEGORIES.map((c) => ({ label: c, href: `/category/${c}/` })),
+  { label: "Watch", href: "/stream/" },
+];
+
+export const EXTRA_LINKS = [
+  { label: "About", href: "/about/" },
+  { label: "Contact", href: "/contact/" },
+  { label: "Privacy Policy", href: "/privacy-policy/" },
+];
