@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "nouvelles-news-b66b4",
     "public": "out",
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
     "cleanUrls": true,

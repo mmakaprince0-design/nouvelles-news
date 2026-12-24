@@ -38,6 +38,10 @@ export default function AboutPage() {
 
       <h2>How our stories work</h2>
       <p>
+        Read our <a href="/editorial-policy/">Editorial Policy</a> to see how we check facts,
+        use AI tools and handle corrections, and meet our <a href="/authors/">team</a>.
+      </p>
+      <p>
         Most stories on Nouvelles News are headlines and short summaries supplied by
         other news publishers and news services. Each one shows its source and links to
         the full article on the publisher’s own website. We do not own that content, and

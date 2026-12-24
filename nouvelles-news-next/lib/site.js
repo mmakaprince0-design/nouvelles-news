@@ -30,6 +30,9 @@ export const MAIN_LINKS = [
 
 export const EXTRA_LINKS = [
   { label: "About", href: "/about/" },
+  { label: "Our Team", href: "/authors/" },
+  { label: "Editorial Policy", href: "/editorial-policy/" },
   { label: "Contact", href: "/contact/" },
+  { label: "Terms of Use", href: "/terms/" },
   { label: "Privacy Policy", href: "/privacy-policy/" },
 ];
