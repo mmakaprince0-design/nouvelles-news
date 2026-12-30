@@ -23,7 +23,7 @@ function format(row, index = 0) {
     location: "NIGERIA",
     sourceUrl: row.url,
     sourceName: row.source || "",
-    body: [row.content, row.description].filter(Boolean),
+    body: [...new Set([row.content, row.description].filter(Boolean))],
   };
 }
 

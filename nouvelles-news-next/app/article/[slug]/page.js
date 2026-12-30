@@ -79,16 +79,7 @@ export default async function ArticlePage({ params }) {
             url={`${SITE.url}/article/${article.slug}/`}
             title={article.headline}
           />
-          {article.sourceUrl && (
-            <p className="article-source-link">
-              Read the full story at{" "}
-              <a href={article.sourceUrl} target="_blank" rel="noopener noreferrer">
-                {article.sourceName || "the original source"}
-              </a>
-            </p>
-          )}
-        </div>
-
+         
         <div className="article-byline-card">
           <div className="byline-avatar">{article.author.charAt(0)}</div>
           <div>
