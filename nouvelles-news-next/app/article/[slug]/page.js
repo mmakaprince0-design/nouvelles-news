@@ -20,7 +20,15 @@ export async function generateMetadata({ params }) {
   return {
     title: `${a.headline} | Nouvelles`,
     description: a.dek,
-    openGraph: { title: a.headline, description: a.dek, images: [a.image] },
+    alternates: { canonical: `/article/${a.slug}/` },
+    openGraph: {
+      type: "article",
+      title: a.headline,
+      description: a.dek,
+      images: [a.image],
+      publishedTime: a.publishedAt,
+    },
+    twitter: { card: "summary_large_image", title: a.headline, description: a.dek, images: [a.image] },
   };
 }
 
@@ -38,26 +46,29 @@ export default async function ArticlePage({ params }) {
     .slice(0, 3 - related.length);
   const relatedFinal = [...related, ...fallback].slice(0, 3);
 
+    const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    headline: article.headline,
+    description: article.dek,
+    image: [article.image],
+    datePublished: article.publishedAt,
+    dateModified: article.publishedAt,
+    mainEntityOfPage: `${SITE.url}/article/${article.slug}/`,
+    author: { "@type": "Organization", name: "Nouvelles News" },
+    publisher: {
+      "@type": "Organization",
+      name: "Nouvelles News",
+      logo: { "@type": "ImageObject", url: `${SITE.url}/logo-round.png` },
+    },
+  };
+
   return (
     <div className="page">
-      <section className="article-hero">
-        <div className="article-hero-bg" style={{ backgroundImage: `url(${article.image})` }} />
-        <div className="hero-scrim" />
-        <Nav dark />
-        <div className="article-hero-content">
-          <Dateline label={`${article.location} · ${article.date.toUpperCase()}`} dark />
-          <CategoryTag category={article.category} accent={article.accent} />
-          <h1>{article.headline}</h1>
-          <p className="article-dek">{article.dek}</p>
-          <div className="card-meta on-dark">
-            <span>{article.author}</span>
-            <span className="meta-dot">·</span>
-            <span>{article.date}</span>
-            <span className="meta-dot">·</span>
-            <span>{article.readTime}</span>
-          </div>
-        </div>
-      </section>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
 
       <section className="section-light article-body-section">
         <div className="article-body">

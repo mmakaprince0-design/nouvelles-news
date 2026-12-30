@@ -3,7 +3,7 @@ import { GoogleTagManager } from "@next/third-parties/google";
 import ThemeShell from "@/components/ThemeShell";
 import Preloader from "@/components/Preloader";
 
-const SITE_URL = "https://nouvelles-news.web.app";
+const SITE_URL = "https://nouvelles-news.com";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),

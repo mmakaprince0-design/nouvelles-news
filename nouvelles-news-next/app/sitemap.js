@@ -4,7 +4,7 @@ import { AUTHORS } from "@/lib/authors";
 
 export const dynamic = "force-static";
 
-const SITE = "https://nouvelles-news.web.app";
+const SITE = "https://nouvelles-news.com";
 
 export default async function sitemap() {
   const articles = await getArticles();

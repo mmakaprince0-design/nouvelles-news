@@ -2,7 +2,7 @@ import { CATEGORIES } from "../data.js";
 
 export const SITE = {
   name: "Nouvelles News",
-  url: "https://nouvelles-news.web.app",
+  url: "https://nouvelles-news.com",
   email: "nouvellesnews004@gmail.com", // replace with your public contact email
   updated: "November 25, 2026",
   year: "2026",
