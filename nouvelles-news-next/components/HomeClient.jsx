@@ -92,7 +92,14 @@ export default function HomeClient({ articles, videos }) {
             </div>
           </div>
         </div>
-      </section>
+          </section>
+
+      {activeSocial().length > 0 && (
+        <div className="social-bar">
+          <span className="social-bar-label">Follow Nouvelles News</span>
+          <SocialLinks variant="icons" />
+        </div>
+      )}
 
       <section className="section-light weather-section">
         <ScrollReveal>
