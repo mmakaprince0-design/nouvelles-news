@@ -17,7 +17,7 @@ import useParallax from "./useParallax.js";
 import useTilt from "./useTilt.js";
 import NewsletterSignup from "./NewsletterSignup.jsx";
 import SocialLinks from "./SocialLinks.jsx";
-import { activeSocial } from "@/lib/site"; 
+import { activeSocial } from "@/lib/site";
 import { IMAGES } from "../data.js";
 import useVideos from "./useVideos.js";
 
@@ -92,7 +92,7 @@ export default function HomeClient({ articles, videos }) {
             </div>
           </div>
         </div>
-          </section>
+      </section>
 
       {activeSocial().length > 0 && (
         <div className="social-bar">
@@ -205,8 +205,6 @@ export default function HomeClient({ articles, videos }) {
         );
       })}
 
-
-
       <section className="newsletter" id="newsletter">
         <ScrollReveal>
           <Dateline label="STAY INFORMED" dark />
@@ -221,7 +219,6 @@ export default function HomeClient({ articles, videos }) {
             <Link href="/privacy-policy/">Privacy Policy</Link>.
           </p>
         </ScrollReveal>
-      </section>
       </section>
 
       <VideoPlayerModal video={nowPlaying} onClose={() => setNowPlaying(null)} />
