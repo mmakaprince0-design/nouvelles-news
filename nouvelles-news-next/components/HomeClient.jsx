@@ -205,16 +205,7 @@ export default function HomeClient({ articles, videos }) {
         );
       })}
 
-      <section className="newsletter">
-              {activeSocial().length > 0 && (
-        <section className="section-light">
-          <ScrollReveal>
-            <Dateline label="STAY CONNECTED" />
-            <h2 className="section-title">Follow Nouvelles News</h2>
-            <SocialLinks />
-          </ScrollReveal>
-        </section>
-      )}
+
 
       <section className="newsletter" id="newsletter">
         <ScrollReveal>
@@ -230,8 +221,7 @@ export default function HomeClient({ articles, videos }) {
             <Link href="/privacy-policy/">Privacy Policy</Link>.
           </p>
         </ScrollReveal>
-      </section>
-      </section>
+
 
       <VideoPlayerModal video={nowPlaying} onClose={() => setNowPlaying(null)} />
 
