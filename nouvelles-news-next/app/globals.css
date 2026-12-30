@@ -1493,3 +1493,9 @@ img, video { max-width: 100%; }
   .author-photo { width: 160px; height: 160px; }
   .author-topics, .author-card .social-links { justify-content: center; }
 }
+/* social icons */
+.social-icon { width: 18px; height: 18px; flex: none; fill: currentColor; }
+.social-pills a { display: inline-flex; align-items: center; gap: 8px; }
+.social-list a { display: flex; align-items: center; gap: 10px; }
+.social-links a[data-brand="whatsapp"] .social-icon { color: #25D366; }
+.social-links a[data-brand="youtube"] .social-icon { color: #FF0000; }
