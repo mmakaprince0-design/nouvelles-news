@@ -29,7 +29,6 @@ export default function Footer() {
           <Link href="/">Home</Link>
           <Link href="/about/">About</Link>
           <Link href="/authors/">Our Team</Link>
-          <Link href="/editorial-policy/">Editorial Policy</Link>
           <Link href="/contact/">Contact</Link>
           <Link href="/terms/">Terms of Use</Link>
           <Link href="/privacy-policy/">Privacy Policy</Link>

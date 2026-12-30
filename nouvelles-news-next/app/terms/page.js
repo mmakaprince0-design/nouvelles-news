@@ -50,14 +50,8 @@ export default function TermsPage() {
         come from third-party services and can be wrong, so check official sources before
         you make important decisions.
       </p>
-
-      <h2>Accuracy and corrections</h2>
-      <p>
-        We work to be accurate, but mistakes can happen. If you find one, tell us. Our{" "}
-        <Link href="/editorial-policy/#corrections">corrections policy</Link> explains how we
-        handle it.
-      </p>
-
+            We work to be accurate, but mistakes can happen. If you find one, please tell us
+        through our <Link href="/contact/">Contact page</Link> and we will correct it.
       <h2>Acceptable use</h2>
       <p>When you use the site, you agree not to:</p>
       <ul>
@@ -85,8 +79,7 @@ export default function TermsPage() {
       <p>
         The site may show advertising served by third parties and may use affiliate links.
         Advertisers and sponsors have no control over what we report. Sponsored content,
-        where we publish it, is clearly labelled. See our{" "}
-        <Link href="/editorial-policy/">Editorial Policy</Link>.
+        where we publish it, is clearly labelled.
       </p>
 
       <h2>Copyright complaints and removal requests</h2>

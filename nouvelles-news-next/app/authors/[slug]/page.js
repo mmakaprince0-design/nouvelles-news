@@ -88,8 +88,7 @@ export default async function AuthorPage({ params }) {
 
       <h2>Articles</h2>
       <p>
-        Original articles by {author.name} will appear here as they are published. Read how
-        we work in our <Link href="/editorial-policy/">Editorial Policy</Link>.
+                Original articles by {author.name} will appear here as they are published.
       </p>
     </PageShell>
   );
