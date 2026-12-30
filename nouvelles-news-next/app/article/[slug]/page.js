@@ -70,16 +70,17 @@ export default async function ArticlePage({ params }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <section className="section-light article-body-section">
+           <section className="section-light article-body-section">
         <div className="article-body">
           {article.body.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
-           <ShareButtons
+          <ShareButtons
             url={`${SITE.url}/article/${article.slug}/`}
             title={article.headline}
           />
-         
+        </div>
+
         <div className="article-byline-card">
           <div className="byline-avatar">{article.author.charAt(0)}</div>
           <div>
