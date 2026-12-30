@@ -221,7 +221,8 @@ export default function HomeClient({ articles, videos }) {
             <Link href="/privacy-policy/">Privacy Policy</Link>.
           </p>
         </ScrollReveal>
-
+      </section>
+      </section>
 
       <VideoPlayerModal video={nowPlaying} onClose={() => setNowPlaying(null)} />
 
