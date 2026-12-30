@@ -1540,3 +1540,11 @@ img, video { max-width: 100%; }
 .social-icons .social-icon { width: 20px; height: 20px; }
 .social-icons a[data-brand="whatsapp"] .social-icon { color: #25D366; }
 .social-icons a[data-brand="youtube"] .social-icon { color: #FF0000; }
+/* byline logo */
+.byline-avatar-img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  background: #fff;
+  border: 1px solid rgba(0, 16, 72, 0.15);
+}

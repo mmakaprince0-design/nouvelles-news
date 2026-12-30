@@ -82,7 +82,11 @@ export default async function ArticlePage({ params }) {
         </div>
 
         <div className="article-byline-card">
-          <div className="byline-avatar">{article.author.charAt(0)}</div>
+          <img
+            src="/logo-round.png"
+            alt="Nouvelles News"
+            className="byline-avatar byline-avatar-img"
+          />
           <div>
             <strong>{article.author}</strong>
             <p>Staff writer covering {article.category.toLowerCase()} for Nouvelles.</p>
