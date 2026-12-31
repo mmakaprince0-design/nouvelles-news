@@ -1548,3 +1548,118 @@ img, video { max-width: 100%; }
   background: #fff;
   border: 1px solid rgba(0, 16, 72, 0.15);
 }
+/* ============================================================
+   WEATHER · NEUMORPHISM
+   ============================================================ */
+.weather-section.section-light {
+  --nm-bg: #E6EBF3;
+  --nm-dark: #C3CAD7;
+  --nm-light: #FFFFFF;
+  --nm-text: #001048;
+  --nm-muted: #5D6678;
+  --nm-accent: #1058B8;
+  background: var(--nm-bg);
+}
+.nouvelles-root.night-mode .weather-section.section-light {
+  --nm-bg: #0E1B52;
+  --nm-dark: #070F33;
+  --nm-light: #17297A;
+  --nm-text: #F2F5FF;
+  --nm-muted: #A9B4D8;
+  --nm-accent: #7FB0F5;
+}
+
+.weather-section .weather-explorer { color: var(--nm-text); gap: 48px; }
+
+/* raised surfaces */
+.weather-section .wx-card,
+.weather-section .wx-weekend-card,
+.weather-section .wx-day-card,
+.weather-section .wx-quick button {
+  background: var(--nm-bg);
+  border: none;
+  color: var(--nm-text);
+  box-shadow: 9px 9px 18px var(--nm-dark), -9px -9px 18px var(--nm-light);
+}
+
+/* pressed-in surfaces */
+.weather-section .wx-select,
+.weather-section .wx-icon,
+.weather-section .wx-quick button.active,
+.weather-section .wx-day-card.is-weekend {
+  background: var(--nm-bg);
+  border: none;
+  box-shadow: inset 6px 6px 12px var(--nm-dark), inset -6px -6px 12px var(--nm-light);
+}
+
+.weather-section .wx-select {
+  color: var(--nm-text);
+  padding: 14px 16px;
+  border-radius: 14px;
+  outline: none;
+}
+.weather-section .wx-select:focus {
+  box-shadow:
+    inset 6px 6px 12px var(--nm-dark),
+    inset -6px -6px 12px var(--nm-light),
+    0 0 0 2px var(--nm-accent);
+}
+.weather-section .wx-label { color: var(--nm-muted); }
+
+/* quick state buttons */
+.weather-section .wx-quick { gap: 12px; }
+.weather-section .wx-quick button {
+  padding: 9px 18px;
+  transition: box-shadow 0.2s ease, color 0.2s ease;
+}
+.weather-section .wx-quick button:hover {
+  background: var(--nm-bg);
+  color: var(--nm-accent);
+}
+.weather-section .wx-quick button.active {
+  color: var(--nm-accent);
+  font-weight: 600;
+}
+
+/* main card */
+.weather-section .wx-card { border-radius: 26px; padding: 28px; }
+.weather-section .wx-head { color: var(--nm-accent); }
+.weather-section .wx-sub,
+.weather-section .wx-cond,
+.weather-section .wx-stats { color: var(--nm-muted); }
+.weather-section .wx-temp { color: var(--nm-text); }
+.weather-section .wx-updated { color: var(--nm-muted); opacity: 0.8; }
+.weather-section .wx-icon {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+  flex: none;
+}
+
+/* forecast cards */
+.weather-section .wx-heading { color: var(--nm-text); }
+.weather-section .wx-weekend { gap: 24px; }
+.weather-section .wx-weekend-card { border-radius: 22px; padding: 22px; }
+.weather-section .wx-day { color: var(--nm-text); }
+.weather-section .wx-date,
+.weather-section .wx-weekend-cond,
+.weather-section .wx-rain { color: var(--nm-muted); }
+.weather-section .wx-weekend-temp { color: var(--nm-text); }
+
+.weather-section .wx-week { gap: 16px; }
+.weather-section .wx-day-card { border-radius: 18px; padding: 14px 8px; }
+.weather-section .wx-day-card.is-weekend { color: var(--nm-accent); }
+
+@media (max-width: 600px) {
+  .weather-section .wx-card,
+  .weather-section .wx-weekend-card,
+  .weather-section .wx-day-card,
+  .weather-section .wx-quick button {
+    box-shadow: 6px 6px 12px var(--nm-dark), -6px -6px 12px var(--nm-light);
+  }
+  .weather-section .wx-week { gap: 12px; }
+}
