@@ -23,7 +23,10 @@ function format(row, index = 0) {
     location: "NIGERIA",
     sourceUrl: row.url,
     sourceName: row.source || "",
-    body: [...new Set([row.content, row.description].filter(Boolean))],
+    body: String(row.content || row.description || "")
+      .split(/\n{2,}/)
+      .map((p) => p.trim())
+      .filter(Boolean),
   };
 }
 
