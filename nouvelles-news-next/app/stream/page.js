@@ -14,6 +14,7 @@ export default async function StreamPage() {
 
   return (
     <div className="page">
+      <Nav dark />
       <section className="category-hero">
         <Nav current="stream" dark />
         <div className="category-hero-content">

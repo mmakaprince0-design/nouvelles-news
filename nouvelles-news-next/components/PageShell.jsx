@@ -5,6 +5,7 @@ import Footer from "./Footer.jsx";
 export default function PageShell({ label, title, intro, children }) {
   return (
     <div className="page">
+      <Nav dark />
       <section className="category-hero">
         <Nav />
         <div className="category-hero-content">

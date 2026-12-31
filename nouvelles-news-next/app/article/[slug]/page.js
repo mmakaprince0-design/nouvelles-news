@@ -1,4 +1,3 @@
-import ShareButtons from "@/components/ShareButtons";
 import { SITE } from "@/lib/site";
 import { notFound } from "next/navigation";
 import Dateline from "@/components/Dateline";
@@ -65,6 +64,7 @@ export default async function ArticlePage({ params }) {
 
   return (
     <div className="page">
+      <Nav dark />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -75,10 +75,6 @@ export default async function ArticlePage({ params }) {
           {article.body.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
-          <ShareButtons
-            url={`${SITE.url}/article/${article.slug}/`}
-            title={article.headline}
-          />
         </div>
 
         <div className="article-byline-card">

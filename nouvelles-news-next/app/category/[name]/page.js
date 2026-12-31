@@ -23,6 +23,7 @@ export default async function CategoryPage({ params }) {
 
   return (
     <div className="page">
+      <Nav dark />
       <section className="category-hero">
         <Nav current={category} dark />
         <div className="category-hero-content">

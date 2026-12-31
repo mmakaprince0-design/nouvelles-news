@@ -48,6 +48,7 @@ export default function HomeClient({ articles, videos }) {
 
   return (
     <div className="page">
+      <Nav dark />
       <NewsTicker articles={articles} />
 
       <section className="hero">
@@ -57,7 +58,7 @@ export default function HomeClient({ articles, videos }) {
           style={{ backgroundImage: `url(${IMAGES.heroLagos})` }}
         />
         <div className="hero-scrim" />
-        <Nav dark />
+
         <div className="hero-content">
           <Dateline label={today} dark />
           <h1 className="hero-headline">
