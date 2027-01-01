@@ -1,3 +1,4 @@
+import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import { SITE } from "@/lib/site";
 
@@ -24,9 +25,9 @@ export default function AboutPage() {
         date, category and source where reporting is derived from another publisher.
       </p>
       <p>
-        Meet our <a href="/authors/">team</a>, read our{" "}
-        <a href="/editorial-policy/">Editorial Policy</a>, or request a{" "}
-        <a href="/corrections/">correction</a>.
+        Meet our <Link href="/authors/">team</Link>, read our{" "}
+        <Link href="/editorial-policy/">Editorial Policy</Link>, or request a{" "}
+        <Link href="/corrections/">correction</Link>.
       </p>
       <h2>What you will find here</h2>
       <ul>
@@ -39,10 +40,10 @@ export default function AboutPage() {
       <p>
         If you find an error, or you are a publisher or rights holder and would like content
         removed, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or visit{" "}
-        <a href="/corrections/">Corrections</a>.
+        <Link href="/corrections/">Corrections</Link>.
       </p>
       <h2>Your privacy</h2>
-      <p>Read our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+      <p>Read our <Link href="/privacy-policy/">Privacy Policy</Link>.</p>
     </PageShell>
   );
 }

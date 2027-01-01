@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Dateline from "./Dateline.jsx";
@@ -36,14 +36,14 @@ function uniqueArticles(articles) {
 export default function HomeClient({ articles, videos }) {
   const router = useRouter();
   const parallaxRef = useParallax(0.3);
-  const leadTilt = useTilt(4);
+  const { ref: leadTiltRef, onMouseMove: leadTiltMove, onMouseLeave: leadTiltLeave } = useTilt(4);
   const liveVideos = useVideos(videos, 12);
   const [nowPlaying, setNowPlaying] = useState(null);
-  const [today, setToday] = useState("LAGOS");
-  useEffect(() => {
-    const d = new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: "Africa/Lagos" });
-    setToday(`LAGOS · ${d.toUpperCase()}`);
-  }, []);
+  const today = useSyncExternalStore(
+    () => () => {},
+    () => `LAGOS · ${new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: "Africa/Lagos" }).toUpperCase()}`,
+    () => "LAGOS"
+  );
 
   const unique = uniqueArticles(articles);
   if (!unique.length) return <div className="page">No stories yet. Check back soon.</div>;
@@ -66,7 +66,7 @@ export default function HomeClient({ articles, videos }) {
           <h1 className="hero-headline">Nigeria&apos;s biggest stories,<br />explained fast.</h1>
           <p className="hero-sub">Politics, business, sports, health, technology and culture — original explainers plus credited headlines.</p>
         </div>
-        <div className="hero-lead tilt-card" ref={leadTilt.ref} onMouseMove={leadTilt.onMouseMove} onMouseLeave={leadTilt.onMouseLeave} onClick={() => router.push(`/article/${lead.slug}/`)} style={{ background: "#0a1f4d" }}>
+        <div className="hero-lead tilt-card" ref={leadTiltRef} onMouseMove={leadTiltMove} onMouseLeave={leadTiltLeave} onClick={() => router.push(`/article/${lead.slug}/`)} style={{ background: "#0a1f4d" }}>
           <SafeImage src={lead.image} alt={lead.headline} className="hero-lead-image" />
           <div className="hero-lead-scrim" style={{ background: "linear-gradient(180deg,transparent,rgba(0,0,0,.88))" }} />
           <div className="hero-lead-text" style={{ textShadow: "0 2px 12px rgba(0,0,0,.8)" }}>
