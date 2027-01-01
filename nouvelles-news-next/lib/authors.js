@@ -19,6 +19,39 @@ export const AUTHORS = [
       { label: "YouTube", url: "https://youtube.com/@nouvellesnewsng" },
     ],
   },
+  {
+    slug: "obarijima-gedion",
+    name: "Obarijima Gedion",
+    role: "Research",
+    photo: "/authors/obarijima-gedion.svg",
+    topics: ["Research", "Politics", "Business"],
+    bio: [
+      "Obarijima Gedion works in research at Nouvelles News, supporting stories on politics and business with background checks, context and source gathering.",
+    ],
+    links: [],
+  },
+  {
+    slug: "juliet-christopher",
+    name: "Juliet Christopher",
+    role: "Journalist",
+    photo: "/authors/juliet-christopher.svg",
+    topics: ["Journalism", "Politics", "Lifestyle"],
+    bio: [
+      "Juliet Christopher is a journalist at Nouvelles News, covering politics and lifestyle stories for Nigerian readers.",
+    ],
+    links: [],
+  },
+  {
+    slug: "faith-amachukwu",
+    name: "Faith Amachukwu",
+    role: "Content Writer",
+    photo: "/authors/faith-amachukwu.svg",
+    topics: ["Content Writing", "Entertainment", "Lifestyle"],
+    bio: [
+      "Faith Amachukwu is a content writer at Nouvelles News, writing entertainment and lifestyle content for Nigerian readers.",
+    ],
+    links: [],
+  },
 ];
 
 export const getAuthor = (slug) => AUTHORS.find((a) => a.slug === slug) || null;
