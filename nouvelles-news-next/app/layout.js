@@ -1,7 +1,6 @@
 import "./globals.css";
 import { GoogleTagManager } from "@next/third-parties/google";
 import ThemeShell from "@/components/ThemeShell";
-import Preloader from "@/components/Preloader";
 
 const SITE_URL = "https://nouvelles-news.com";
 
@@ -9,20 +8,25 @@ export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Nouvelles News – Latest Nigerian News, Politics, Business & Sports",
   description:
-    "Latest Nigerian news: politics, business, sports, entertainment and lifestyle, plus live weather for every state. Your world. Your news.",
+    "Latest Nigerian news and original explainers: politics, business, sports, entertainment, health, technology and lifestyle. Your world. Your news.",
+  alternates: {
+    canonical: "/",
+    types: { "application/rss+xml": [{ url: "/rss.xml", title: "Nouvelles News RSS" }] },
+  },
+  icons: { icon: "/logo-round.png", apple: "/logo-round.png" },
   openGraph: {
     type: "website",
     siteName: "Nouvelles News",
     title: "Nouvelles News",
-    description: "Your world. Your news.",
+    description: "Nigeria's biggest stories, explained fast. Your world. Your news.",
     url: SITE_URL,
-    images: [{ url: "/logo.png", width: 900, height: 724 }],
+    images: [{ url: "/logo-round.png", width: 900, height: 900 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Nouvelles News",
-    description: "Your world. Your news.",
-    images: ["/logo.png"],
+    description: "Nigeria's biggest stories, explained fast. Your world. Your news.",
+    images: ["/logo-round.png"],
   },
   verification: {
     google: "xFHYM2sF-Ca87yVY6zGZLr0Fz38zw0F3g5pekFv-dn4",
@@ -34,7 +38,6 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
-        <link rel="preload" as="image" href="/logo.png" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
@@ -44,7 +47,6 @@ export default function RootLayout({ children }) {
       </head>
       <GoogleTagManager gtmId="GTM-NDGPWNCG" />
       <body suppressHydrationWarning>
-        <Preloader />
         <ThemeShell>{children}</ThemeShell>
       </body>
     </html>
