@@ -13,10 +13,10 @@ export default function ScrollReveal({ children, className = "", delay = 0, as: 
 
     // Fallback: guarantee visibility even if IntersectionObserver
     // never fires (known iOS Safari edge case with dynamic toolbars)
-    const fallback = setTimeout(() => setInView(true), 1200);
+    const hasObserver = "IntersectionObserver" in window;
+    const fallback = setTimeout(() => setInView(true), hasObserver ? 1200 : 0);
 
-    if (!("IntersectionObserver" in window)) {
-      setInView(true);
+    if (!hasObserver) {
       return () => clearTimeout(fallback);
     }
 

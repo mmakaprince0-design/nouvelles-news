@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { STATES, loadWeather } from "@/lib/weather";
 
 const QUICK = ["Lagos", "FCT", "Rivers", "Kano", "Oyo", "Enugu"];
@@ -10,27 +10,32 @@ function label(s) {
 }
 
 export default function WeatherExplorer() {
-  const [stateName, setStateName] = useState("Lagos");
-  const [weather, setWeather] = useState(null);
-  const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved && STATES.some((s) => s.name === saved)) setStateName(saved);
-    } catch {}
-  }, []);
+  const savedState = useSyncExternalStore(
+    () => () => {},
+    () => {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved && STATES.some((s) => s.name === saved) ? saved : "Lagos";
+      } catch {
+        return "Lagos";
+      }
+    },
+    () => "Lagos"
+  );
+  const [chosenState, setChosenState] = useState(null);
+  const stateName = chosenState ?? savedState;
+  const [result, setResult] = useState({ forState: null, data: null, failed: false });
+  const weather = result.forState === stateName ? result.data : null;
+  const failed = result.forState === stateName && result.failed;
 
   useEffect(() => {
     let cancelled = false;
-    setWeather(null);
-    setFailed(false);
     loadWeather(stateName)
       .then((d) => {
-        if (!cancelled) setWeather(d);
+        if (!cancelled) setResult({ forState: stateName, data: d, failed: false });
       })
       .catch(() => {
-        if (!cancelled) setFailed(true);
+        if (!cancelled) setResult({ forState: stateName, data: null, failed: true });
       });
     return () => {
       cancelled = true;
@@ -38,7 +43,7 @@ export default function WeatherExplorer() {
   }, [stateName]);
 
   function choose(name) {
-    setStateName(name);
+    setChosenState(name);
     try {
       localStorage.setItem(STORAGE_KEY, name);
     } catch {}

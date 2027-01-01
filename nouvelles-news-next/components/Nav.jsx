@@ -24,10 +24,12 @@ export default function Nav() {
 
   const close = useCallback(() => setOpen(false), []);
 
-  // close after moving to another page
-  useEffect(() => {
+  // close after moving to another page (adjust state during render)
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
     setOpen(false);
-  }, [pathname]);
+  }
 
   // close if the screen becomes wide (rotating a tablet, resizing a window)
   useEffect(() => {

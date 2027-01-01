@@ -5,14 +5,14 @@ import useTilt from "./useTilt.js";
 import { videoThumb } from "../data.js";
 
 export default function VideoCard({ video, onPlay }) {
-  const tilt = useTilt(8);
+  const { ref: tiltRef, onMouseMove: tiltMove, onMouseLeave: tiltLeave } = useTilt(8);
 
   return (
     <div
       className="video-card tilt-card"
-      ref={tilt.ref}
-      onMouseMove={tilt.onMouseMove}
-      onMouseLeave={tilt.onMouseLeave}
+      ref={tiltRef}
+      onMouseMove={tiltMove}
+      onMouseLeave={tiltLeave}
       onClick={() => onPlay(video)}
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {
