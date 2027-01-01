@@ -1,17 +1,37 @@
 import { supabase } from "./supabase";
 import { VIDEOS } from "../data.js";
 
+function cleanText(value = "") {
+  return String(value)
+    .replace(/\bcopy\b/gi, "")
+    .replace(/#\w+/g, "")
+    .replace(/\b\d+(\.\d+)?[MK]\s*views?\b/gi, "")
+    .replace(/Bunra\s*B0y/gi, "Burna Boy")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
 export function shapeVideo(row) {
   return {
     id: row.youtube_id,
-    title: row.title,
-    artist: row.channel || "",
-    genre: row.genre || "Afrobeats",
+    title: cleanText(row.title) || "Afrobeats Music Video",
+    artist: cleanText(row.channel) || "Official YouTube channel",
+    genre: cleanText(row.genre) || "Afrobeats Music",
     duration: row.duration || "",
   };
 }
 
-// newest videos from Supabase; falls back to the saved list in data.js
+function dedupeVideos(videos) {
+  const seen = new Set();
+  return videos.filter((v) => {
+    const key = v.id || v.title.toLowerCase();
+    if (!key || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+// Newest videos from Supabase; falls back to the saved list in data.js.
 export async function fetchVideos(limit = 12) {
   try {
     const { data, error } = await supabase
@@ -20,9 +40,9 @@ export async function fetchVideos(limit = 12) {
       .eq("hidden", false)
       .order("published_at", { ascending: false })
       .limit(limit);
-    if (error || !data || data.length === 0) return VIDEOS;
-    return data.map(shapeVideo);
+    if (error || !data || data.length === 0) return dedupeVideos(VIDEOS);
+    return dedupeVideos(data.map(shapeVideo));
   } catch {
-    return VIDEOS;
+    return dedupeVideos(VIDEOS);
   }
 }

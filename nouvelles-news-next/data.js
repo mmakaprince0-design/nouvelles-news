@@ -1,7 +1,5 @@
-/* ============================================================
-   NOUVELLES — shared site data
-   Articles come from Supabase; weather comes from Open-Meteo.
-   ============================================================ */
+/* Shared site data. Original articles live in content/original-articles.json;
+   aggregated articles come from Supabase; weather comes from Open-Meteo. */
 
 export const IMAGES = {
   heroLagos:
@@ -10,41 +8,16 @@ export const IMAGES = {
     "https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?q=80&w=1400&auto=format&fit=crop",
 };
 
-export const CATEGORIES = ["Politics", "Business", "Sports", "Entertainment", "Lifestyle"];
+export const CATEGORIES = ["Politics", "Business", "Sports", "Entertainment", "Lifestyle", "Health", "Technology"];
 
-/* ---------- NouvellesPlay — Afrobeats videos (YouTube embeds) ---------- */
+/* NouvellesPlay — entertainment/music videos (YouTube embeds, official channels where available). */
 export const VIDEOS = [
-  {
-    id: "421w1j87fEM",
-    title: "Last Last (Official Music Video)",
-    artist: "Burna Boy",
-    genre: "Afrobeats",
-    duration: "3:24",
-  },
-  {
-    id: "WcIcVapfqXw",
-    title: "Calm Down (with Selena Gomez)",
-    artist: "Rema",
-    genre: "Afrobeats",
-    duration: "3:59",
-  },
-  {
-    id: "jipQpjUA_o8",
-    title: "Essence (Official Video) ft. Tems",
-    artist: "Wizkid",
-    genre: "Afrobeats",
-    duration: "4:11",
-  },
-  {
-    id: "fXl5dPuiJa0",
-    title: "Joha (Official Video)",
-    artist: "Asake",
-    genre: "Afrobeats",
-    duration: "3:12",
-  },
+  { id: "421w1j87fEM", title: "Last Last (Official Music Video)", artist: "Burna Boy", genre: "Afrobeats Music", duration: "3:24" },
+  { id: "WcIcVapfqXw", title: "Calm Down (with Selena Gomez)", artist: "Rema", genre: "Afrobeats Music", duration: "3:59" },
+  { id: "jipQpjUA_o8", title: "Essence (Official Video) ft. Tems", artist: "Wizkid", genre: "Afrobeats Music", duration: "4:11" },
+  { id: "fXl5dPuiJa0", title: "Joha (Official Video)", artist: "Asake", genre: "Afrobeats Music", duration: "3:12" },
 ];
 
-/* Thumbnails come straight from YouTube's CDN. */
 export function videoThumb(id) {
   return `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
 }

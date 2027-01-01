@@ -7,7 +7,6 @@ import { CATEGORIES } from "../data.js";
 
 export default function Footer() {
   const hasSocial = activeSocial().length > 0;
-
   return (
     <footer className="site-footer">
       <div className="footer-top">
@@ -17,12 +16,10 @@ export default function Footer() {
       <div className="footer-cols">
         <div>
           <h5>Sections</h5>
-          {CATEGORIES.map((c) => (
-            <Link key={c} href={`/category/${c}/`}>
-              {c}
-            </Link>
-          ))}
-          <Link href="/stream/">NouvellesPlay</Link>
+          {CATEGORIES.map((c) => <Link key={c} href={`/category/${c}/`}>{c}</Link>)}
+          <Link href="/stream/">NouvellesPlay · Music</Link>
+          <Link href="/search/">Search</Link>
+          <Link href="/rss.xml">RSS Feed</Link>
         </div>
         <div>
           <h5>Company</h5>
@@ -30,6 +27,9 @@ export default function Footer() {
           <Link href="/about/">About</Link>
           <Link href="/authors/">Our Team</Link>
           <Link href="/contact/">Contact</Link>
+          <Link href="/editorial-policy/">Editorial Policy</Link>
+          <Link href="/corrections/">Corrections</Link>
+          <Link href="/advertise/">Advertise</Link>
           <Link href="/terms/">Terms of Use</Link>
           <Link href="/privacy-policy/">Privacy Policy</Link>
         </div>
@@ -42,7 +42,7 @@ export default function Footer() {
       </div>
       <div className="footer-bottom">
         <span>© {SITE.year} Nouvelles News. All rights reserved.</span>
-        <span>Headlines and summaries link to their original publishers.</span>
+        <span>Founded by {SITE.founder}, {SITE.location}. Original explainers by named authors; summaries credit and link to original publishers.</span>
       </div>
     </footer>
   );

@@ -5,15 +5,15 @@ import SafeImage from "./SafeImage.jsx";
 import useTilt from "./useTilt.js";
 
 export default function ArticleCard({ article, variant = "default" }) {
-  const tilt = useTilt(5);
+  const { ref: tiltRef, onMouseMove: tiltMove, onMouseLeave: tiltLeave } = useTilt(5);
 
   return (
     <Link href={`/article/${article.slug}/`} className="card-link">
       <article
         className={`card card-${variant} tilt-card`}
-        ref={tilt.ref}
-        onMouseMove={tilt.onMouseMove}
-        onMouseLeave={tilt.onMouseLeave}
+        ref={tiltRef}
+        onMouseMove={tiltMove}
+        onMouseLeave={tiltLeave}
       >
         <div className="card-image-wrap">
           <SafeImage src={article.image} alt="" className="card-image" />

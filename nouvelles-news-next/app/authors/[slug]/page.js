@@ -1,8 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import PageShell from "@/components/PageShell";
+import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
+import ArticleCard from "@/components/ArticleCard";
 import { AUTHORS, getAuthor } from "@/lib/authors";
-import { SITE } from "@/lib/site";
+import { getArticles } from "@/lib/articles";
+
+const chipColors = ["#8ee06a", "#e8ecf5", "#ff8a4c", "#a259e6", "#ffd166"];
 
 export function generateStaticParams() {
   return AUTHORS.map((a) => ({ slug: a.slug }));
@@ -13,10 +17,10 @@ export async function generateMetadata({ params }) {
   const a = getAuthor(slug);
   if (!a) return {};
   return {
-    title: `${a.name}, ${a.role} | Nouvelles News`,
-    description: a.bio[0],
+    title: `${a.name} | Nouvelles News`,
+    description: `${a.name}, ${a.role} at Nouvelles News. Articles on ${a.topics.join(", ")}.`,
     alternates: { canonical: `/authors/${a.slug}/` },
-    openGraph: { type: "profile", title: a.name, description: a.bio[0], images: [a.photo] },
+    openGraph: { type: "profile", title: a.name, description: a.role, images: [a.photo] },
   };
 }
 
@@ -24,72 +28,56 @@ export default async function AuthorPage({ params }) {
   const { slug } = await params;
   const author = getAuthor(slug);
   if (!author) notFound();
-
-  const links = (author.links || []).filter((l) => l.url && l.url.startsWith("http"));
-  const hasEmail = SITE.email.includes("@");
-
-  const ld = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: author.name,
-    jobTitle: author.role,
-    url: `${SITE.url}/authors/${author.slug}/`,
-    image: `${SITE.url}${author.photo}`,
-    worksFor: { "@type": "Organization", name: SITE.name, url: SITE.url },
-    sameAs: links.map((l) => l.url),
-  };
+  const articles = (await getArticles()).filter(
+    (a) => a.authorSlug === author.slug || a.author === author.name
+  );
 
   return (
-    <PageShell label="AUTHOR" title={author.name} intro={author.role}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }}
-      />
-
-      <div className="author-card">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={author.photo}
-          alt={`Portrait of ${author.name}`}
-          className="author-photo"
-          width="220"
-          height="220"
-        />
-        <div>
-          {author.bio.map((p, i) => (
-            <p key={i}>{p}</p>
+    <div className="page">
+      <Nav dark />
+      <section style={{ background: "#0a1f4d", color: "#fff", padding: "2.5rem 1.25rem 0" }}>
+        <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+          <p style={{ letterSpacing: ".08em", fontSize: ".9rem", textTransform: "uppercase" }}>
+            <Link href="/" style={{ color: "#fff" }}>Home</Link> &gt; Archives for {author.name}
+          </p>
+          <h1 style={{ fontSize: "clamp(2.6rem,8vw,5rem)", lineHeight: 1, margin: "1rem 0 .5rem", fontWeight: 900 }}>{author.name}</h1>
+          <p style={{ fontSize: "1.4rem", margin: "0 0 1.25rem" }}>{author.role}</p>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: ".5rem" }}>
+            {author.topics.map((t, i) => (
+              <span key={t} style={{ background: chipColors[i % chipColors.length], color: "#0a1f4d", borderRadius: 8, padding: ".45rem .8rem", fontWeight: 800, textTransform: "uppercase", fontSize: ".85rem" }}>{t}</span>
+            ))}
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={author.photo} alt={author.name} style={{ width: "min(72vw,420px)", aspectRatio: "1", borderRadius: "50%", objectFit: "cover", objectPosition: "center 30%", display: "block", margin: "2.5rem auto -90px", position: "relative", zIndex: 2, border: "8px solid #fff", background: "#111" }} />
+        </div>
+      </section>
+      <section style={{ background: "#fff", padding: "120px 1.25rem 3rem" }}>
+        <div style={{ maxWidth: 900, margin: "0 auto", color: "#0a1f4d" }}>
+          <h2 style={{ fontSize: "clamp(2rem,6vw,3.2rem)", margin: "0 0 1rem" }}>About the author</h2>
+          {author.bio.map((p) => (
+            <p key={p} style={{ fontSize: "1.2rem", lineHeight: 1.6 }}>{p}</p>
           ))}
-
-          {author.topics?.length > 0 && (
-            <div className="author-topics">
-              {author.topics.map((t) => (
-                <span key={t}>{t}</span>
-              ))}
+          <div style={{ display: "flex", flexWrap: "wrap", gap: ".75rem", marginTop: "1.5rem" }}>
+            {author.links.filter((l) => l.url).map((l) => (
+              <a key={l.label} href={l.url} target="_blank" rel="noopener noreferrer" style={{ border: "2px solid #0a1f4d", borderRadius: 999, padding: ".5rem 1rem", fontWeight: 700, color: "#0a1f4d", textDecoration: "none" }}>{l.label}</a>
+            ))}
+            <Link href="/contact/" style={{ border: "2px solid #b91c1c", borderRadius: 999, padding: ".5rem 1rem", fontWeight: 700, color: "#b91c1c", textDecoration: "none" }}>Contact</Link>
+          </div>
+        </div>
+      </section>
+      <section className="section-light">
+        <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 1.25rem" }}>
+          <h2 className="section-title">Articles by {author.name}</h2>
+          {articles.length ? (
+            <div className="row-grid">
+              {articles.map((a) => <ArticleCard key={a.id} article={a} variant="featured" />)}
             </div>
-          )}
-
-          {links.length > 0 && (
-            <div className="social-links social-pills">
-              {links.map((l) => (
-                <a key={l.label} href={l.url} target="_blank" rel="noopener noreferrer me">
-                  {l.label}
-                </a>
-              ))}
-            </div>
-          )}
-
-          {hasEmail && (
-            <p>
-              Contact: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-            </p>
+          ) : (
+            <p>No articles published under this author yet.</p>
           )}
         </div>
-      </div>
-
-      <h2>Articles</h2>
-      <p>
-                Original articles by {author.name} will appear here as they are published.
-      </p>
-    </PageShell>
+      </section>
+      <Footer />
+    </div>
   );
 }
