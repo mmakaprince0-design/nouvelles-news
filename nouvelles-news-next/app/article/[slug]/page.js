@@ -8,6 +8,7 @@ import ArticleCard from "@/components/ArticleCard";
 import Footer from "@/components/Footer";
 import ShareButtons from "@/components/ShareButtons";
 import { getArticles, getArticleBySlug } from "@/lib/articles";
+import { AUTHORS, getAuthor } from "@/lib/authors";
 
 export async function generateStaticParams() {
   const articles = await getArticles();
@@ -49,6 +50,20 @@ export default async function ArticlePage({ params }) {
   const relatedFinal = [...related, ...fallback].slice(0, 3);
   const url = `${SITE.url}/article/${article.slug}/`;
 
+  /* Author box mapping: resolve by authorSlug first, then exact name.
+     Never default to Prince's photo for another author. */
+  const authorProfile =
+    getAuthor(article.authorSlug) ||
+    AUTHORS.find((a) => a.name === article.author) ||
+    null;
+  const authorName = authorProfile ? authorProfile.name : article.author;
+  const authorPhoto = authorProfile ? authorProfile.photo : "/logo-round.png";
+  const authorRole = authorProfile
+    ? authorProfile.role
+    : article.isOriginal
+      ? "Author at Nouvelles News"
+      : `Covering ${article.category.toLowerCase()} for Nouvelles News`;
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
@@ -59,8 +74,8 @@ export default async function ArticlePage({ params }) {
     dateModified: article.updatedAt || article.publishedAt,
     mainEntityOfPage: url,
     articleSection: article.category,
-    author: article.authorSlug
-      ? { "@type": "Person", name: article.author, url: `${SITE.url}/authors/${article.authorSlug}/` }
+    author: authorProfile
+      ? { "@type": "Person", name: authorProfile.name, url: `${SITE.url}/authors/${authorProfile.slug}/` }
       : { "@type": "Organization", name: article.author || "Nouvelles News" },
     publisher: {
       "@type": "Organization",
@@ -83,16 +98,16 @@ export default async function ArticlePage({ params }) {
           {article.dek && <p style={{ fontSize: "1.25rem", lineHeight: 1.5 }}>{article.dek}</p>}
           <p>
             By{" "}
-            {article.authorSlug ? (
-              <Link href={`/authors/${article.authorSlug}/`}><strong>{article.author}</strong></Link>
+            {authorProfile ? (
+              <Link href={`/authors/${authorProfile.slug}/`}><strong>{authorName}</strong></Link>
             ) : (
-              <strong>{article.author}</strong>
+              <strong>{authorName}</strong>
             )}{" "}
             · Published {article.date}
             {article.updatedDate && article.updatedDate !== article.date ? ` · Updated ${article.updatedDate}` : ""} · {article.readTime}
           </p>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={article.image} alt={article.headline} style={{ width: "100%", maxHeight: 520, objectFit: "cover", borderRadius: 16, background: "#0a1f4d" }} />
+          <img src={article.image} alt={article.imageAlt || article.headline} style={{ width: "100%", maxHeight: 520, objectFit: "cover", borderRadius: 16, background: "#0a1f4d" }} />
           <p style={{ fontSize: ".9rem", opacity: .8 }}>Image: {article.imageCredit || "Nouvelles News"}</p>
           <ShareButtons url={url} title={article.headline} />
         </div>
@@ -109,12 +124,12 @@ export default async function ArticlePage({ params }) {
           <p>{article.isOriginal ? "Original Nouvelles News explainer." : "Summary with source attribution. Read the full story from the original publisher."} Spot an error? <Link href="/corrections/">Request a correction</Link>.</p>
           <div className="article-byline-card">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={article.authorSlug ? "/authors/prince-mmaka.svg" : "/logo-round.png"} alt={article.author} className="byline-avatar byline-avatar-img" />
+            <img src={authorPhoto} alt={authorName} className="byline-avatar byline-avatar-img" />
             <div>
               <strong>
-                {article.authorSlug ? <Link href={`/authors/${article.authorSlug}/`}>{article.author}</Link> : article.author}
+                {authorProfile ? <Link href={`/authors/${authorProfile.slug}/`}>{authorName}</Link> : authorName}
               </strong>
-              <p>{article.isOriginal ? "Author at Nouvelles News." : `Covering ${article.category.toLowerCase()} for Nouvelles News.`}</p>
+              <p>{authorRole} at Nouvelles News.</p>
             </div>
           </div>
         </div>

@@ -106,8 +106,6 @@ export default function HomeClient({ articles, videos }) {
 
       <section className="section-light weather-section" style={{ paddingTop: "1.25rem", paddingBottom: "1.25rem" }}>
         <ScrollReveal>
-          <Dateline label="WEATHER · 36 STATES + FCT" />
-          <h2 className="section-title" style={{ fontSize: "1.3rem", marginBottom: ".85rem" }}>Nigeria weather</h2>
           <WeatherExplorer />
         </ScrollReveal>
       </section>
@@ -119,7 +117,7 @@ export default function HomeClient({ articles, videos }) {
             <a href="https://www.youtube.com/@NouvellesNewsNG" target="_blank" rel="noopener noreferrer" className="see-all">Open YouTube channel →</a>
           </div>
         </ScrollReveal>
-        <ScrollReveal><div className="video-grid">{liveVideos.slice(0, 4).map((v) => <VideoCard key={v.id} video={v} onPlay={setNowPlaying} />)}</div></ScrollReveal>
+        <ScrollReveal><div className="video-grid video-swipe">{liveVideos.slice(0, 8).map((v) => <VideoCard key={v.id} video={v} onPlay={setNowPlaying} />)}</div></ScrollReveal>
       </section>
 
       {categories.map((cat, i) => {

@@ -39,17 +39,17 @@ export const STATES = [
 ];
 
 export function describe(code) {
-  if (code === 0) return { text: "Clear", icon: "☀️" };
-  if (code === 1) return { text: "Mostly Clear", icon: "🌤️" };
-  if (code === 2) return { text: "Partly Cloudy", icon: "⛅" };
-  if (code === 3) return { text: "Overcast", icon: "☁️" };
-  if (code === 45 || code === 48) return { text: "Fog", icon: "🌫️" };
-  if (code >= 51 && code <= 57) return { text: "Drizzle", icon: "🌦️" };
-  if (code >= 61 && code <= 67) return { text: "Rain", icon: "🌧️" };
-  if (code >= 71 && code <= 77) return { text: "Snow", icon: "❄️" };
-  if (code >= 80 && code <= 82) return { text: "Showers", icon: "🌧️" };
-  if (code >= 95) return { text: "Thunderstorm", icon: "⛈️" };
-  return { text: "Cloudy", icon: "☁️" };
+  if (code === 0) return { text: "Clear", icon: "☀️", kind: "clear" };
+  if (code === 1) return { text: "Mostly Clear", icon: "🌤️", kind: "mostly" };
+  if (code === 2) return { text: "Partly Cloudy", icon: "⛅", kind: "partly" };
+  if (code === 3) return { text: "Overcast", icon: "☁️", kind: "cloudy" };
+  if (code === 45 || code === 48) return { text: "Fog", icon: "🌫️", kind: "fog" };
+  if (code >= 51 && code <= 57) return { text: "Drizzle", icon: "🌦️", kind: "drizzle" };
+  if (code >= 61 && code <= 67) return { text: "Rain", icon: "🌧️", kind: "rain" };
+  if (code >= 71 && code <= 77) return { text: "Snow", icon: "❄️", kind: "snow" };
+  if (code >= 80 && code <= 82) return { text: "Showers", icon: "🌧️", kind: "showers" };
+  if (code >= 95) return { text: "Thunderstorm", icon: "⛈️", kind: "storm" };
+  return { text: "Cloudy", icon: "☁️", kind: "cloudy" };
 }
 
 const CACHE_MINUTES = 30;
@@ -57,7 +57,7 @@ const inflight = {};
 
 function readCache(key) {
   try {
-    const raw = localStorage.getItem(`wx3:${key}`);
+    const raw = localStorage.getItem(`wx4:${key}`);
     if (!raw) return null;
     const { t, data } = JSON.parse(raw);
     if (Date.now() - t > CACHE_MINUTES * 60 * 1000) return null;
@@ -69,7 +69,7 @@ function readCache(key) {
 
 function writeCache(key, data) {
   try {
-    localStorage.setItem(`wx3:${key}`, JSON.stringify({ t: Date.now(), data }));
+    localStorage.setItem(`wx4:${key}`, JSON.stringify({ t: Date.now(), data }));
   } catch {}
 }
 
@@ -91,6 +91,7 @@ function shape(json, spot) {
       low: Math.round(d.temperature_2m_min[i]),
       rain: d.precipitation_probability_max?.[i] ?? null,
       icon: w.icon,
+      kind: w.kind,
       condition: w.text,
       weekend: dow === 6 || dow === 0,
     };
@@ -105,6 +106,7 @@ function shape(json, spot) {
         time: i === start ? "Now" : json.hourly.time[i].slice(11, 16),
         temp: Math.round(json.hourly.temperature_2m[i]),
         icon: w.icon,
+        kind: w.kind,
         condition: w.text,
         rain: json.hourly.precipitation_probability?.[i] ?? null,
       });
@@ -119,6 +121,7 @@ function shape(json, spot) {
     feelsLike: Math.round(cur.apparent_temperature),
     condition: now.text,
     icon: now.icon,
+    kind: now.kind,
     humidity: cur.relative_humidity_2m,
     wind: Math.round(cur.wind_speed_10m),
     updated: cur.time.slice(11, 16),
