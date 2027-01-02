@@ -24,18 +24,21 @@ export default function CookieConsent() {
     let choice = null;
     try {
       choice = localStorage.getItem(STORAGE_KEY);
-    } catch (e) {}
-    if (choice === "accepted" || choice === "rejected") {
-      setDecided(true);
-    } else {
-      setVisible(true);
-    }
+    } catch {}
+    const frame = requestAnimationFrame(() => {
+      if (choice === "accepted" || choice === "rejected") {
+        setDecided(true);
+      } else {
+        setVisible(true);
+      }
+    });
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   function choose(accepted) {
     try {
       localStorage.setItem(STORAGE_KEY, accepted ? "accepted" : "rejected");
-    } catch (e) {}
+    } catch {}
     updateConsent(accepted);
     setVisible(false);
     setDecided(true);

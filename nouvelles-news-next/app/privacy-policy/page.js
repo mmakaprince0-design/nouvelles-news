@@ -116,7 +116,12 @@ export default function PrivacyPage() {
       <p>
         You can also block or delete cookies in your browser settings, install
         Google’s Analytics opt-out browser add-on, or turn off personalised
-        ads in <a href="https://adssettings.google.com">Google Ad Settings</a>.
+        ads in <a href="https://adssettings.google.com">Google Ad Settings</a> or{" "}
+        <a href="https://optout.aboutads.info">AboutAds opt-out</a>. How Google
+        uses data from sites that use its services is explained at{" "}
+        <a href="https://policies.google.com/technologies/partner-sites">
+          policies.google.com/technologies/partner-sites
+        </a>.
         Some features, such as saving your chosen weather state, may stop
         working if you block essential storage.
       </p>
