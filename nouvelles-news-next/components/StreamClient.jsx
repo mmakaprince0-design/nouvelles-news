@@ -55,7 +55,7 @@ export default function StreamClient({ videos }) {
 
       <section className="section-light">
         <h2 className="section-title">Latest videos</h2>
-        <div className="video-grid">
+        <div className="video-grid video-swipe">
           {list.map((v) => (
             <VideoCard key={v.id} video={v} onPlay={setNowPlaying} />
           ))}

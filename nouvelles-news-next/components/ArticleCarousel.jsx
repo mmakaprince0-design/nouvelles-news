@@ -36,10 +36,10 @@ export default function ArticleCarousel({ articles, label }) {
             <span className="swipe-card-scrim" aria-hidden="true" />
             <span className="swipe-chip">{a.category}</span>
             <span className="swipe-card-text">
-              <strong>{a.headline}</strong>
+              <strong className="swipe-card-headline">{a.headline}</strong>
               {a.dek && <span className="swipe-card-dek">{a.dek}</span>}
               <span className="swipe-card-meta">
-                {a.author} · {a.date}
+                <span>{a.author}</span><span aria-hidden="true"> · </span><span>{a.date}</span>
               </span>
             </span>
           </Link>
