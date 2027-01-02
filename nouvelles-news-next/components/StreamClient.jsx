@@ -5,6 +5,7 @@ import VideoCard from "./VideoCard.jsx";
 import VideoPlayerModal from "./VideoPlayerModal.jsx";
 import useVideos from "./useVideos.js";
 import { videoThumb } from "../data.js";
+import { videoImageAlt } from "../lib/image-alt";
 
 export default function StreamClient({ videos }) {
   const [nowPlaying, setNowPlaying] = useState(null);
@@ -38,7 +39,7 @@ export default function StreamClient({ videos }) {
           <div className="stream-featured-thumb">
             <SafeImage
               src={videoThumb(featured.id)}
-              alt={featured.title}
+              alt={videoImageAlt(featured)}
               className="video-thumb"
             />
             <span className="video-duration">{featured.duration}</span>

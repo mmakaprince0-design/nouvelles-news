@@ -9,6 +9,7 @@ import Footer from "@/components/Footer";
 import ShareButtons from "@/components/ShareButtons";
 import { getArticles, getArticleBySlug } from "@/lib/articles";
 import { AUTHORS, getAuthor } from "@/lib/authors";
+import { articleImageAlt, authorImageAlt } from "@/lib/image-alt";
 
 export async function generateStaticParams() {
   const articles = await getArticles();
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }) {
       title: a.headline,
       description: a.dek,
       url: `${SITE.url}/article/${a.slug}/`,
-      images: [a.image],
+      images: [{ url: a.image, alt: articleImageAlt(a) }],
       publishedTime: a.publishedAt,
       modifiedTime: a.updatedAt || a.publishedAt,
       authors: [a.author],
@@ -107,7 +108,7 @@ export default async function ArticlePage({ params }) {
             {article.updatedDate && article.updatedDate !== article.date ? ` · Updated ${article.updatedDate}` : ""} · {article.readTime}
           </p>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={article.image} alt={article.imageAlt || article.headline} style={{ width: "100%", maxHeight: 520, objectFit: "cover", borderRadius: 16, background: "#0a1f4d" }} />
+          <img src={article.image} alt={articleImageAlt(article)} style={{ width: "100%", maxHeight: 520, objectFit: "cover", borderRadius: 16, background: "#0a1f4d" }} />
           <p style={{ fontSize: ".9rem", opacity: .8 }}>Image: {article.imageCredit || "Nouvelles News"}</p>
           <ShareButtons url={url} title={article.headline} />
         </div>
@@ -124,7 +125,7 @@ export default async function ArticlePage({ params }) {
           <p>{article.isOriginal ? "Original Nouvelles News explainer." : "Summary with source attribution. Read the full story from the original publisher."} Spot an error? <Link href="/corrections/">Request a correction</Link>.</p>
           <div className="article-byline-card">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={authorPhoto} alt={authorName} className="byline-avatar byline-avatar-img" />
+            <img src={authorPhoto} alt={authorProfile ? authorImageAlt(authorProfile) : "Nouvelles News logo"} className="byline-avatar byline-avatar-img" />
             <div>
               <strong>
                 {authorProfile ? <Link href={`/authors/${authorProfile.slug}/`}>{authorName}</Link> : authorName}

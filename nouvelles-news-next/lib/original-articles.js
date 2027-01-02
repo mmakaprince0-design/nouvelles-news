@@ -1,5 +1,6 @@
 import originalArticles from "../content/original-articles.json";
 import { ensureArticleImage } from "./article-images";
+import { articleImageAlt } from "./image-alt";
 
 function formatDate(value) {
   return value
@@ -24,7 +25,13 @@ export function getOriginalArticles() {
       headline: a.title,
       dek: a.summary || "",
       ...ensureArticleImage({ image: a.imageUrl, imageCredit: a.imageCredit, category: a.category }),
-      imageAlt: a.imageAlt || a.title,
+      imageAlt: articleImageAlt({
+        ...a,
+        headline: a.title,
+        dek: a.summary,
+        image: a.imageUrl,
+        isOriginal: true,
+      }),
       author: a.author || "Prince Mmaka",
       authorSlug: a.authorSlug || "editor",
       date: formatDate(a.publishedAt),

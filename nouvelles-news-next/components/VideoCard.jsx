@@ -2,6 +2,7 @@
 import React from "react";
 import SafeImage from "./SafeImage.jsx";
 import { videoThumb } from "../data.js";
+import { videoImageAlt } from "../lib/image-alt";
 
 export default function VideoCard({ video, onPlay }) {
   return (
@@ -18,7 +19,7 @@ export default function VideoCard({ video, onPlay }) {
       tabIndex={0}
       aria-label={`Play video: ${video.title}`}
     >
-      <SafeImage src={videoThumb(video.id)} alt={video.title} className="video-thumb" />
+      <SafeImage src={videoThumb(video.id)} alt={videoImageAlt(video)} className="video-thumb" />
       <span className="video-card-scrim" aria-hidden="true" />
       <span className="video-genre video-genre-chip">{video.genre}</span>
       {video.duration && <span className="video-duration">{video.duration}</span>}

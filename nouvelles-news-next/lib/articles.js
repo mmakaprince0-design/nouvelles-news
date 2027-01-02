@@ -1,6 +1,7 @@
 import { supabase } from "./supabase";
 import { getOriginalArticles, getOriginalArticleBySlug } from "./original-articles";
 import { ensureArticleImage } from "./article-images";
+import { articleImageAlt } from "./image-alt";
 
 export function normalizeCategory(category) {
   const value = String(category || "News").trim();
@@ -26,6 +27,18 @@ function format(row, index = 0) {
       image: row.image_url,
       imageCredit: row.image_credit || (row.source ? `File photo via ${row.source}` : ""),
       category: normalizeCategory(row.category),
+    }),
+    imageAlt: articleImageAlt({
+      imageAlt: row.image_alt,
+      headline: row.title,
+      category: normalizeCategory(row.category),
+      author:
+        row.author && row.author.trim().toLowerCase() !== "admin"
+          ? row.author
+          : row.source || "Nouvelles News Desk",
+      dek: row.description,
+      image: row.image_url,
+      imageCredit: row.image_credit,
     }),
     author:
       row.author && row.author.trim().toLowerCase() !== "admin"

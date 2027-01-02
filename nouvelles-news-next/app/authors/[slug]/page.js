@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { authorImageAlt } from "@/lib/image-alt";
 import { notFound } from "next/navigation";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
@@ -46,7 +47,7 @@ export default async function AuthorPage({ params }) {
             ))}
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={author.photo} alt={author.name} style={{ width: "min(72vw,420px)", aspectRatio: "1", borderRadius: "50%", objectFit: "cover", objectPosition: "center 30%", display: "block", margin: "2.5rem auto -90px", position: "relative", zIndex: 2, border: "8px solid #fff", boxShadow: "0 0 0 2px #D00000, 0 18px 40px rgba(0,16,72,.18)", background: "#EEF2FA" }} />
+          <img src={author.photo} alt={authorImageAlt(author)} style={{ width: "min(72vw,420px)", aspectRatio: "1", borderRadius: "50%", objectFit: "cover", objectPosition: "center 30%", display: "block", margin: "2.5rem auto -90px", position: "relative", zIndex: 2, border: "8px solid #fff", boxShadow: "0 0 0 2px #D00000, 0 18px 40px rgba(0,16,72,.18)", background: "#EEF2FA" }} />
         </div>
       </section>
       <section style={{ background: "#fff", padding: "120px 1.25rem 3rem" }}>
