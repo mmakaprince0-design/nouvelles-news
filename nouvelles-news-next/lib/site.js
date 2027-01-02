@@ -3,20 +3,20 @@ import { CATEGORIES } from "../data.js";
 export const SITE = {
   name: "Nouvelles News",
   url: "https://nouvelles-news.com",
-  email: "nouvellesnews004@gmail.com",
+  email: "mmakaprince0@gmail.com",
   updated: "January 1, 2027",
   year: String(new Date().getFullYear()),
   founder: "Prince Mmaka",
   location: "Port Harcourt, Nigeria",
 };
 
+// Verified accounts only. TikTok stays off the site until Prince approves it;
+// no Facebook Page / Instagram link until ownership is verified and connected.
 export const SOCIAL = [
-  { label: "Facebook", url: "" },
   { label: "X", url: "https://x.com/Nouvellesnex" },
-  { label: "Instagram", url: "" },
-  { label: "YouTube", url: "https://youtube.com/@nouvellesnewsng" },
-  { label: "Telegram", url: "" },
+  { label: "YouTube", url: "https://www.youtube.com/@NouvellesNewsNG" },
   { label: "WhatsApp", url: "https://whatsapp.com/channel/0029VbEXIM0KwqSXw89bhB1E" },
+  { label: "LinkedIn", url: "https://www.linkedin.com/company/nouvellesnews/" },
 ];
 
 export const activeSocial = () => SOCIAL.filter((s) => s.url && s.url.startsWith("http"));
