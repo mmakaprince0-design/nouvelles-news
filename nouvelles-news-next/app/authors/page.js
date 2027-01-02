@@ -17,7 +17,7 @@ export default function AuthorsPage() {
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>
           <p style={{ letterSpacing: ".12em", fontSize: ".85rem" }}>HOME &gt; OUR TEAM</p>
           <h1 style={{ fontSize: "clamp(2.4rem,7vw,4.5rem)", lineHeight: 1, margin: ".5rem 0" }}>Our Team</h1>
-          <p style={{ fontSize: "1.15rem", maxWidth: 720 }}>Named authors, clear roles and article archives. More team profiles will be added as names, roles and photos are confirmed.</p>
+          <p style={{ fontSize: "1.15rem", maxWidth: 720 }}>Meet the journalists, researchers and writers behind Nouvelles News — Nigeria's biggest stories, explained fast.</p>
         </div>
       </section>
       <section className="section-light">
