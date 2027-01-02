@@ -17,7 +17,7 @@ export default function Footer() {
         <div>
           <h5>Sections</h5>
           {CATEGORIES.map((c) => <Link key={c} href={`/category/${c}/`}>{c}</Link>)}
-          <Link href="/stream/">NouvellesPlay · Music</Link>
+          <Link href="/stream/">Watch Nouvelles News</Link>
           <Link href="/search/">Search</Link>
           <Link href="/rss.xml">RSS Feed</Link>
         </div>

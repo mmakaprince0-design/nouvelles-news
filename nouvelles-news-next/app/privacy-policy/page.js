@@ -4,7 +4,7 @@ import { SITE } from "@/lib/site";
 export const metadata = {
   title: "Privacy Policy | Nouvelles News",
   description:
-    "How Nouvelles News collects, uses and protects information, including analytics, cookies and newsletter sign-ups.",
+    "How Nouvelles News collects, uses and protects information, including analytics, advertising, cookies and newsletter sign-ups.",
   alternates: { canonical: "/privacy-policy/" },
 };
 
@@ -25,10 +25,16 @@ export default function PrivacyPage() {
       <h2>Information we collect</h2>
       <ul>
         <li>
-          <strong>Usage data.</strong> We use Google Analytics (through Google Tag
+          <strong>Usage data.</strong> We use Google Analytics 4 (and Google Tag
           Manager) to count visits and see which pages are read. This can include your
           approximate location, device and browser type, pages viewed, and identifiers
           stored in cookies.
+        </li>
+        <li>
+          <strong>Advertising data.</strong> We show ads through Google AdSense.
+          Google and its partners may use cookies and similar identifiers to serve
+          and measure ads, including personalised ads based on your visits to this
+          and other websites, and to limit how often you see the same ad.
         </li>
         <li>
           <strong>Your email address,</strong> only if you join our newsletter list.
@@ -47,6 +53,7 @@ export default function PrivacyPage() {
       <h2>How we use information</h2>
       <ul>
         <li>To understand how the site is used and improve it.</li>
+        <li>To show and measure advertising that helps fund the site.</li>
         <li>To send you the newsletter, if you signed up for it.</li>
         <li>To keep the site secure and working.</li>
       </ul>
@@ -58,7 +65,8 @@ export default function PrivacyPage() {
       </p>
       <ul>
         <li>
-          <strong>Google</strong> for Analytics, Tag Manager, Search Console, Fonts and
+          <strong>Google</strong> for Analytics, Tag Manager, AdSense advertising, Search
+          Console, Fonts and
           Firebase Hosting.
         </li>
         <li>
@@ -82,11 +90,40 @@ export default function PrivacyPage() {
 
       <h2>Cookies and similar technologies</h2>
       <p>
-        Analytics uses cookies to recognise a browser between visits. We also use your
-        browser’s local storage for the weather choices described above. You can block or
-        delete cookies and stored data in your browser settings, or install Google’s
-        Analytics opt-out browser add-on. Some features, such as saving your chosen
-        weather state, may stop working if you do.
+        When you first visit, a banner asks whether you accept or reject
+        analytics and advertising cookies, and we remember your choice in your
+        browser. Until you accept, Google Consent Mode keeps advertising and
+        analytics storage switched off. If you reject, those cookies stay off
+        and any ads you see are not personalised. You can change your mind at
+        any time with the “Cookie settings” button on the site.
+      </p>
+      <ul>
+        <li>
+          <strong>Essential storage</strong> remembers your cookie choice and
+          weather state so the site works properly. This is always on.
+        </li>
+        <li>
+          <strong>Analytics cookies</strong> (Google Analytics 4) count visits
+          and show which stories are read. Only set if you accept.
+        </li>
+        <li>
+          <strong>Advertising cookies</strong> (Google AdSense and its
+          partners) serve and measure ads, limit how often you see the same
+          ad, and — only if you accept — personalise ads based on your visits
+          to this and other websites.
+        </li>
+      </ul>
+      <p>
+        You can also block or delete cookies in your browser settings, install
+        Google’s Analytics opt-out browser add-on, or turn off personalised
+        ads in <a href="https://adssettings.google.com">Google Ad Settings</a> or{" "}
+        <a href="https://optout.aboutads.info">AboutAds opt-out</a>. How Google
+        uses data from sites that use its services is explained at{" "}
+        <a href="https://policies.google.com/technologies/partner-sites">
+          policies.google.com/technologies/partner-sites
+        </a>.
+        Some features, such as saving your chosen weather state, may stop
+        working if you block essential storage.
       </p>
 
       <h2>How long we keep information</h2>

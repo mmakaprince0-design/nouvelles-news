@@ -50,8 +50,11 @@ export default function TermsPage() {
         come from third-party services and can be wrong, so check official sources before
         you make important decisions.
       </p>
-            We work to be accurate, but mistakes can happen. If you find one, please tell us
+      <h2>Accuracy and corrections</h2>
+      <p>
+        We work to be accurate, but mistakes can happen. If you find one, please tell us
         through our <Link href="/contact/">Contact page</Link> and we will correct it.
+      </p>
       <h2>Acceptable use</h2>
       <p>When you use the site, you agree not to:</p>
       <ul>
@@ -63,7 +66,7 @@ export default function TermsPage() {
 
       <h2>Third-party services and links</h2>
       <p>
-        Videos on NouvellesPlay are played by YouTube, which has its own terms and privacy
+        Videos in Watch Nouvelles News are played by YouTube, which has its own terms and privacy
         policy. The site also links to other websites. We do not control those services or
         sites and are not responsible for their content or practices.
       </p>
@@ -77,7 +80,7 @@ export default function TermsPage() {
 
       <h2>Advertising and sponsored content</h2>
       <p>
-        The site may show advertising served by third parties and may use affiliate links.
+        The site shows advertising served by Google AdSense and may show other third-party advertising or affiliate links. Adverts are labelled by the ad network and are separate from our reporting.
         Advertisers and sponsors have no control over what we report. Sponsored content,
         where we publish it, is clearly labelled.
       </p>

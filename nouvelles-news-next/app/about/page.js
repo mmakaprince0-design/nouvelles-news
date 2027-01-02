@@ -34,7 +34,7 @@ export default function AboutPage() {
         <li><strong>Original explainers</strong> on health, digital skills, money, deadlines and public life.</li>
         <li><strong>Headlines from across Nigeria</strong> with source attribution and links to full stories.</li>
         <li><strong>Weather</strong> for all 36 states and the FCT.</li>
-        <li><strong>NouvellesPlay</strong>, entertainment and Afrobeats music videos from YouTube, separate from news reporting.</li>
+        <li><strong>Watch Nouvelles News</strong>, our own news videos on YouTube.</li>
       </ul>
       <h2>Corrections and removal requests</h2>
       <p>
