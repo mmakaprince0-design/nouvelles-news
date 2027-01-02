@@ -11,12 +11,12 @@ export const SITE = {
 };
 
 // Verified accounts only. TikTok stays off the site until Prince approves it;
+// LinkedIn removed 2027-01-02 per Prince.
 // no Facebook Page / Instagram link until ownership is verified and connected.
 export const SOCIAL = [
   { label: "X", url: "https://x.com/Nouvellesnex" },
   { label: "YouTube", url: "https://www.youtube.com/@NouvellesNewsNG" },
   { label: "WhatsApp", url: "https://whatsapp.com/channel/0029VbEXIM0KwqSXw89bhB1E" },
-  { label: "LinkedIn", url: "https://www.linkedin.com/company/nouvellesnews/" },
 ];
 
 export const activeSocial = () => SOCIAL.filter((s) => s.url && s.url.startsWith("http"));

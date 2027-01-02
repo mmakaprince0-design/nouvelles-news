@@ -14,7 +14,6 @@ export const AUTHORS = [
     ],
     links: [
       { label: "Website", url: "https://nouvelles-news.com" },
-      { label: "LinkedIn", url: "https://www.linkedin.com/in/prince-mmaka" },
       { label: "X", url: "https://x.com/Nouvellesnex" },
       { label: "YouTube", url: "https://www.youtube.com/@NouvellesNewsNG" },
     ],
