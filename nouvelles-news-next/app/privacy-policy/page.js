@@ -25,7 +25,7 @@ export default function PrivacyPage() {
       <h2>Information we collect</h2>
       <ul>
         <li>
-          <strong>Usage data.</strong> We use Google Analytics (through Google Tag
+          <strong>Usage data.</strong> We use Google Analytics 4 (and Google Tag
           Manager) to count visits and see which pages are read. This can include your
           approximate location, device and browser type, pages viewed, and identifiers
           stored in cookies.
