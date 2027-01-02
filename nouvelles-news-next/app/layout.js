@@ -1,5 +1,5 @@
 import "./globals.css";
-import { GoogleTagManager } from "@next/third-parties/google";
+import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import ThemeShell from "@/components/ThemeShell";
 
 const SITE_URL = "https://nouvelles-news.com";
@@ -46,6 +46,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <GoogleTagManager gtmId="GTM-NDGPWNCG" />
+      <GoogleAnalytics gaId="G-443X5P1Z9Q" />
       <body suppressHydrationWarning>
         <ThemeShell>{children}</ThemeShell>
       </body>
