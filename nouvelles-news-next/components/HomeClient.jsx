@@ -6,6 +6,7 @@ import Dateline from "./Dateline.jsx";
 import Nav from "./Nav.jsx";
 import CategoryTag from "./CategoryTag.jsx";
 import ArticleCard from "./ArticleCard.jsx";
+import ArticleCarousel from "./ArticleCarousel.jsx";
 import Footer from "./Footer.jsx";
 import SafeImage from "./SafeImage.jsx";
 import NewsTicker from "./NewsTicker.jsx";
@@ -84,7 +85,7 @@ export default function HomeClient({ articles, videos }) {
 
       <section className="section-light">
         <ScrollReveal><Dateline label="NIGERIA · LATEST" /><h2 className="section-title">Top Stories</h2></ScrollReveal>
-        <ScrollReveal><div className="featured-grid">{topStories.map((a) => <ArticleCard key={a.id} article={a} variant="featured" />)}</div></ScrollReveal>
+        <ScrollReveal><ArticleCarousel articles={topStories} label="Top stories" /></ScrollReveal>
       </section>
 
       {latestHeadlines.length > 0 && (
@@ -114,8 +115,8 @@ export default function HomeClient({ articles, videos }) {
       <section className="section-light">
         <ScrollReveal>
           <div className="row-header">
-            <div><Dateline label="NOUVELLESPLAY · ENTERTAINMENT · MUSIC" /><h2 className="section-title">Watch Afrobeats Videos</h2></div>
-            <Link href="/stream/" className="see-all">Open NouvellesPlay →</Link>
+            <div><Dateline label="YOUTUBE · @NOUVELLESNEWSNG" /><h2 className="section-title">Watch Nouvelles News</h2></div>
+            <a href="https://www.youtube.com/@NouvellesNewsNG" target="_blank" rel="noopener noreferrer" className="see-all">Open YouTube channel →</a>
           </div>
         </ScrollReveal>
         <ScrollReveal><div className="video-grid">{liveVideos.slice(0, 4).map((v) => <VideoCard key={v.id} video={v} onPlay={setNowPlaying} />)}</div></ScrollReveal>
@@ -130,7 +131,11 @@ export default function HomeClient({ articles, videos }) {
             <ScrollReveal>
               <Dateline label={`SECTION · ${cat.toUpperCase()}`} dark={i % 2 !== 0} />
               <h2 className="section-title">{cat}</h2>
-              <div className="row-grid">{items.map((a) => <ArticleCard key={a.id} article={a} />)}</div>
+              {cat === "Health" || cat === "Technology" ? (
+                <ArticleCarousel articles={items} label={`${cat} articles`} />
+              ) : (
+                <div className="row-grid">{items.map((a) => <ArticleCard key={a.id} article={a} />)}</div>
+              )}
             </ScrollReveal>
           </section>
         );

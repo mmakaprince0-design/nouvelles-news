@@ -5,8 +5,8 @@ import StreamClient from "@/components/StreamClient";
 import { fetchVideos } from "@/lib/videos";
 
 export const metadata = {
-  title: "NouvellesPlay · Afrobeats Music Videos | Nouvelles News",
-  description: "Entertainment and Afrobeats music videos, played from YouTube.",
+  title: "Watch Nouvelles News · Latest Videos | Nouvelles News",
+  description: "Latest videos from the Nouvelles News YouTube channel @NouvellesNewsNG.",
   alternates: { canonical: "/stream/" },
 };
 
@@ -17,9 +17,9 @@ export default async function StreamPage() {
       <Nav dark />
       <section className="category-hero">
         <div className="category-hero-content">
-          <Dateline label="ENTERTAINMENT · MUSIC" dark />
-          <h1>NouvellesPlay</h1>
-          <p>Afrobeats music videos from YouTube. This is entertainment, separate from Nouvelles News reporting.</p>
+          <Dateline label="YOUTUBE · @NOUVELLESNEWSNG" dark />
+          <h1>Watch Nouvelles News</h1>
+          <p>Latest videos from our YouTube channel. <a href="https://www.youtube.com/@NouvellesNewsNG" target="_blank" rel="noopener noreferrer">Subscribe on YouTube →</a></p>
         </div>
       </section>
       <StreamClient videos={videos} />

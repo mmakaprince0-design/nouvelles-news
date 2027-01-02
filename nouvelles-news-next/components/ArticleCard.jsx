@@ -17,7 +17,7 @@ export default function ArticleCard({ article, variant = "default" }) {
         onMouseLeave={tiltLeave}
       >
         <div className="card-image-wrap">
-          <SafeImage src={article.image} alt={article.headline || ""} className="card-image" fallbackSrc={categoryFallbackImage(article.category)} />
+          <SafeImage src={article.image} alt={article.imageAlt || article.headline || ""} className="card-image" fallbackSrc={categoryFallbackImage(article.category)} />
           <CategoryTag category={article.category} accent={article.accent} />
         </div>
         <div className="card-body">

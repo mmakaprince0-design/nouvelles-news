@@ -24,6 +24,7 @@ export function getOriginalArticles() {
       headline: a.title,
       dek: a.summary || "",
       ...ensureArticleImage({ image: a.imageUrl, imageCredit: a.imageCredit, category: a.category }),
+      imageAlt: a.imageAlt || a.title,
       author: a.author || "Prince Mmaka",
       authorSlug: a.authorSlug || "editor",
       date: formatDate(a.publishedAt),

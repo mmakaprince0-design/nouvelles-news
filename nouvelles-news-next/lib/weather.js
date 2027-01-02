@@ -57,7 +57,7 @@ const inflight = {};
 
 function readCache(key) {
   try {
-    const raw = localStorage.getItem(`wx2:${key}`);
+    const raw = localStorage.getItem(`wx3:${key}`);
     if (!raw) return null;
     const { t, data } = JSON.parse(raw);
     if (Date.now() - t > CACHE_MINUTES * 60 * 1000) return null;
@@ -69,7 +69,7 @@ function readCache(key) {
 
 function writeCache(key, data) {
   try {
-    localStorage.setItem(`wx2:${key}`, JSON.stringify({ t: Date.now(), data }));
+    localStorage.setItem(`wx3:${key}`, JSON.stringify({ t: Date.now(), data }));
   } catch {}
 }
 
@@ -96,7 +96,23 @@ function shape(json, spot) {
     };
   });
 
+  const hourly = [];
+  if (json.hourly?.time) {
+    const start = Math.max(0, json.hourly.time.findIndex((x) => x >= cur.time));
+    for (let i = start; i < Math.min(start + 6, json.hourly.time.length); i++) {
+      const w = describe(json.hourly.weather_code[i]);
+      hourly.push({
+        time: i === start ? "Now" : json.hourly.time[i].slice(11, 16),
+        temp: Math.round(json.hourly.temperature_2m[i]),
+        icon: w.icon,
+        condition: w.text,
+        rain: json.hourly.precipitation_probability?.[i] ?? null,
+      });
+    }
+  }
+
   return {
+    hourly,
     state: spot.name,
     capital: spot.capital,
     tempC: Math.round(cur.temperature_2m),
@@ -121,7 +137,7 @@ export function loadWeather(stateName) {
   const url =
     `https://api.open-meteo.com/v1/forecast?latitude=${spot.lat}&longitude=${spot.lon}` +
     `&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code` +
-    `&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max` +
+    `&hourly=temperature_2m,weather_code,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max` +
     `&timezone=Africa%2FLagos&forecast_days=7`;
 
   inflight[spot.name] = fetch(url)
