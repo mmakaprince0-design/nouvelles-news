@@ -2,6 +2,7 @@ import "./globals.css";
 import Script from "next/script";
 import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import ThemeShell from "@/components/ThemeShell";
+import CookieConsent from "@/components/CookieConsent";
 
 const SITE_URL = "https://nouvelles-news.com";
 
@@ -49,6 +50,27 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
         />
       </head>
+      {/* Google Consent Mode v2: denied by default until the reader accepts
+          in the cookie banner (a stored "accepted" choice is honoured). */}
+      <Script id="google-consent-mode" strategy="beforeInteractive">
+        {`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          window.gtag = window.gtag || gtag;
+          var nnChoice = null;
+          try { nnChoice = localStorage.getItem('nn-cookie-consent'); } catch (e) {}
+          var nnGranted = nnChoice === 'accepted' ? 'granted' : 'denied';
+          gtag('consent', 'default', {
+            ad_storage: nnGranted,
+            ad_user_data: nnGranted,
+            ad_personalization: nnGranted,
+            analytics_storage: nnGranted,
+            functionality_storage: 'granted',
+            security_storage: 'granted',
+            wait_for_update: 500
+          });
+        `}
+      </Script>
       <GoogleTagManager gtmId="GTM-NDGPWNCG" />
       <GoogleAnalytics gaId="G-443X5P1Z9Q" />
       {/* Google AdSense Auto ads — one site-wide script, no manual ad units. */}
@@ -60,6 +82,7 @@ export default function RootLayout({ children }) {
       />
       <body suppressHydrationWarning>
         <ThemeShell>{children}</ThemeShell>
+        <CookieConsent />
       </body>
     </html>
   );
