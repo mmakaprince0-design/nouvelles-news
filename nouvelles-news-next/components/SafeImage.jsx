@@ -1,31 +1,23 @@
 "use client";
 import React, { useState } from "react";
 
-/* Wraps <img> with a graceful fallback: if a source fails to load
-   (dead link, offline, blocked), we swap in a soft gradient panel
-   instead of a broken-image icon. */
-export default function SafeImage({ src, alt = "", className = "", style = {} }) {
-  const [failed, setFailed] = useState(false);
-
-  if (failed) {
-    return (
-      <div
-        className={`safe-image-fallback ${className}`}
-        style={style}
-        role="img"
-        aria-label={alt}
-      />
-    );
-  }
+/* Every article renders with an image: if the story photo fails to
+   load, swap in the category fallback illustration instead of a
+   broken-image icon or an empty panel. */
+export default function SafeImage({ src, alt = "", className = "", style = {}, fallbackSrc = "/fallbacks/news.svg" }) {
+  const [currentSrc, setCurrentSrc] = useState(src || fallbackSrc);
 
   return (
+    // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={src}
+      src={currentSrc}
       alt={alt}
       className={className}
       style={style}
       loading="lazy"
-      onError={() => setFailed(true)}
+      onError={() => {
+        if (currentSrc !== fallbackSrc) setCurrentSrc(fallbackSrc);
+      }}
     />
   );
 }

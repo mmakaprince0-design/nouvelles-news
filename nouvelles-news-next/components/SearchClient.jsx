@@ -6,7 +6,7 @@ export default function SearchClient({ articles }) {
   const [query, setQuery] = useState("");
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return articles.slice(0, 24);
+    if (!q) return articles.slice(0, 60);
     return articles.filter((a) =>
       [a.headline, a.dek, a.category, a.author, ...(a.tags || [])].join(" ").toLowerCase().includes(q)
     );

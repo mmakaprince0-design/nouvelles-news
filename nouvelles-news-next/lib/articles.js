@@ -1,5 +1,6 @@
 import { supabase } from "./supabase";
 import { getOriginalArticles, getOriginalArticleBySlug } from "./original-articles";
+import { ensureArticleImage } from "./article-images";
 
 export function normalizeCategory(category) {
   const value = String(category || "News").trim();
@@ -21,8 +22,11 @@ function format(row, index = 0) {
     accent: index % 2 === 0 ? "brass" : "wine",
     headline: row.title,
     dek: row.description || "",
-    image: row.image_url || "/logo-round.png",
-    imageCredit: row.image_credit || row.source || "Publisher image",
+    ...ensureArticleImage({
+      image: row.image_url,
+      imageCredit: row.image_credit || (row.source ? `File photo via ${row.source}` : ""),
+      category: normalizeCategory(row.category),
+    }),
     author:
       row.author && row.author.trim().toLowerCase() !== "admin"
         ? row.author

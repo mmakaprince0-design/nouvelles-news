@@ -24,7 +24,7 @@ export const AUTHORS = [
     name: "Obarijima Gedion",
     role: "Research",
     photo: "/authors/obarijima-gedion.svg",
-    topics: ["Research", "Politics", "Business"],
+    topics: ["Research", "Politics", "Business", "Health", "Technology"],
     bio: [
       "Obarijima Gedion works in research at Nouvelles News, supporting stories on politics and business with background checks, context and source gathering.",
     ],
@@ -35,7 +35,7 @@ export const AUTHORS = [
     name: "Juliet Christopher",
     role: "Journalist",
     photo: "/authors/juliet-christopher.svg",
-    topics: ["Journalism", "Politics", "Lifestyle"],
+    topics: ["Journalism", "Politics", "Lifestyle", "Health", "Technology"],
     bio: [
       "Juliet Christopher is a journalist at Nouvelles News, covering politics and lifestyle stories for Nigerian readers.",
     ],
@@ -46,7 +46,7 @@ export const AUTHORS = [
     name: "Faith Amachukwu",
     role: "Content Writer",
     photo: "/authors/faith-amachukwu.svg",
-    topics: ["Content Writing", "Entertainment", "Lifestyle"],
+    topics: ["Content Writing", "Entertainment", "Lifestyle", "Health", "Technology"],
     bio: [
       "Faith Amachukwu is a content writer at Nouvelles News, writing entertainment and lifestyle content for Nigerian readers.",
     ],
