@@ -1904,3 +1904,60 @@ img, video { max-width: 100%; }
   .video-swipe { display: grid; grid-template-columns: repeat(4, 1fr); overflow: visible; padding-right: 2px; }
   .video-card-swipe { flex: none; min-height: 0; aspect-ratio: 9 / 14; }
 }
+
+/* ============================================================
+   CONTRAST QUICK FIX (Prince screenshots 2027-01-02)
+   White card headlines were invisible on light backgrounds:
+   .section-dark is LIGHT in day mode. Arrow button was washed
+   out because `.nouvelles-root button { background: none }`
+   outranked `.swipe-next`. Scope text by actual background.
+   ============================================================ */
+
+/* Light-background cards (homepage/category/author/search):
+   navy headline, dark summary, readable meta — both themes,
+   because .section-light stays light even in night mode. */
+.nouvelles-root .section-light .card-headline,
+.nouvelles-root.day-mode .section-dark .card-headline {
+  color: #001048 !important;
+  text-shadow: none;
+}
+.nouvelles-root .section-light .card-dek,
+.nouvelles-root.day-mode .section-dark .card-dek {
+  color: #3B4766 !important;
+}
+.nouvelles-root .section-light .card-meta,
+.nouvelles-root.day-mode .section-dark .card-meta {
+  color: #5B6785 !important;
+}
+
+/* Truly dark sections (night mode): white text only there. */
+.nouvelles-root.night-mode .section-dark .card-headline { color: #FFFFFF !important; }
+.nouvelles-root.night-mode .section-dark .card-dek { color: rgba(255,255,255,.88) !important; }
+.nouvelles-root.night-mode .section-dark .card-meta { color: rgba(255,255,255,.78) !important; }
+
+/* Dark overlay carousel/video cards keep white text (unchanged),
+   re-asserted so the light-card rules above can never leak in. */
+.nouvelles-root .swipe-card .swipe-card-headline,
+.nouvelles-root .video-card-swipe .video-card-body h4 { color: #FFFFFF !important; }
+
+/* Carousel next arrow: solid red circle, bold white arrow,
+   white border + strong shadow — visible on light and dark. */
+.nouvelles-root button.swipe-next {
+  background: #D00000 !important;
+  color: #FFFFFF !important;
+  border: 2px solid #FFFFFF;
+  font-size: 22px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 26px rgba(208,0,0,.55), 0 2px 8px rgba(0,16,72,.35);
+  opacity: 1;
+}
+.nouvelles-root button.swipe-next:hover,
+.nouvelles-root button.swipe-next:focus-visible {
+  background: #001048 !important;
+  color: #FFFFFF !important;
+  outline: 2px solid #D00000;
+  outline-offset: 2px;
+}
