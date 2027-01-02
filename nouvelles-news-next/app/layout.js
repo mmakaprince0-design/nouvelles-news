@@ -1,4 +1,5 @@
 import "./globals.css";
+import Script from "next/script";
 import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import ThemeShell from "@/components/ThemeShell";
 
@@ -30,7 +31,10 @@ export const metadata = {
   },
   verification: {
     google: "xFHYM2sF-Ca87yVY6zGZLr0Fz38zw0F3g5pekFv-dn4",
-    other: { "msvalidate.01": "FAC3A57F31D7EACAA1065D72B2DEB8CC" },
+    other: {
+      "msvalidate.01": "FAC3A57F31D7EACAA1065D72B2DEB8CC",
+      "google-adsense-account": "ca-pub-4425913302473261",
+    },
   },
 };
 
@@ -47,6 +51,13 @@ export default function RootLayout({ children }) {
       </head>
       <GoogleTagManager gtmId="GTM-NDGPWNCG" />
       <GoogleAnalytics gaId="G-443X5P1Z9Q" />
+      {/* Google AdSense Auto ads — one site-wide script, no manual ad units. */}
+      <Script
+        async
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4425913302473261"
+        crossOrigin="anonymous"
+        strategy="afterInteractive"
+      />
       <body suppressHydrationWarning>
         <ThemeShell>{children}</ThemeShell>
       </body>
