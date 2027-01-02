@@ -885,18 +885,6 @@ button:focus-visible, a:focus-visible, .logo:focus-visible {
 
 .nouvelles-root.day-mode .section-title {
   color: #001048;
-  position: relative;
-  padding-bottom: 14px;
-}
-.nouvelles-root.day-mode .section-title::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 56px;
-  height: 4px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #1058B8, #D00000);
 }
 .nouvelles-root.day-mode .on-dark-btn { border-color: #001048; color: #001048; }
 .nouvelles-root.day-mode .on-dark-btn:hover {

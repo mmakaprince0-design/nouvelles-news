@@ -33,7 +33,7 @@ export default async function AuthorPage({ params }) {
   return (
     <div className="page">
       <Nav dark />
-      <section style={{ background: "#001048", color: "#fff", padding: "2.5rem 1.25rem 0", borderTop: "4px solid #D00000" }}>
+      <section style={{ background: "#001048", color: "#fff", padding: "2.5rem 1.25rem 0" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>
           <p style={{ letterSpacing: ".08em", fontSize: ".9rem", textTransform: "uppercase" }}>
             <Link href="/" style={{ color: "#fff" }}>Home</Link> &gt; Archives for {author.name}
@@ -42,7 +42,7 @@ export default async function AuthorPage({ params }) {
           <p style={{ fontSize: "1.4rem", margin: "0 0 1.25rem" }}>{author.role}</p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: ".5rem" }}>
             {author.topics.map((t) => (
-              <span key={t} style={{ background: "#fff", color: "#001048", border: "1px solid #D7DEEE", borderLeft: "4px solid #D00000", borderRadius: 8, padding: ".45rem .8rem", fontWeight: 800, textTransform: "uppercase", fontSize: ".85rem" }}>{t}</span>
+              <span key={t} style={{ background: "#fff", color: "#001048", border: "1px solid #D7DEEE", borderRadius: 8, padding: ".45rem .8rem", fontWeight: 800, textTransform: "uppercase", fontSize: ".85rem" }}>{t}</span>
             ))}
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
