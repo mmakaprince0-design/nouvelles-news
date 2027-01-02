@@ -20,6 +20,7 @@ import NewsletterSignup from "./NewsletterSignup.jsx";
 import SocialLinks from "./SocialLinks.jsx";
 import { activeSocial } from "@/lib/site";
 import { IMAGES } from "../data.js";
+import { articleImageAlt } from "../lib/image-alt";
 import useVideos from "./useVideos.js";
 
 function uniqueArticles(articles) {
@@ -60,7 +61,7 @@ export default function HomeClient({ articles, videos }) {
       <Nav dark />
       <NewsTicker articles={unique} />
       <section className="hero">
-        <div ref={parallaxRef} className="hero-bg parallax-layer" style={{ backgroundImage: `url(${IMAGES.heroLagos})` }} />
+        <div ref={parallaxRef} className="hero-bg parallax-layer" aria-hidden="true" style={{ backgroundImage: `url(${IMAGES.heroLagos})` }} />
         <div className="hero-scrim" />
         <div className="hero-content">
           <Dateline label={today} dark />
@@ -68,7 +69,7 @@ export default function HomeClient({ articles, videos }) {
           <p className="hero-sub">Politics, business, sports, health, technology and culture — original explainers plus credited headlines.</p>
         </div>
         <div className="hero-lead tilt-card" ref={leadTiltRef} onMouseMove={leadTiltMove} onMouseLeave={leadTiltLeave} onClick={() => router.push(`/article/${lead.slug}/`)} style={{ background: "#0a1f4d" }}>
-          <SafeImage src={lead.image} alt={lead.headline} className="hero-lead-image" />
+          <SafeImage src={lead.image} alt={articleImageAlt(lead)} className="hero-lead-image" />
           <div className="hero-lead-scrim" style={{ background: "linear-gradient(180deg,transparent,rgba(0,0,0,.88))" }} />
           <div className="hero-lead-text" style={{ textShadow: "0 2px 12px rgba(0,0,0,.8)" }}>
             <CategoryTag category={lead.category} accent={lead.accent} />

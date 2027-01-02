@@ -4,6 +4,7 @@ import CategoryTag from "./CategoryTag.jsx";
 import SafeImage from "./SafeImage.jsx";
 import useTilt from "./useTilt.js";
 import { categoryFallbackImage } from "../lib/article-images";
+import { articleImageAlt } from "../lib/image-alt";
 
 export default function ArticleCard({ article, variant = "default" }) {
   const { ref: tiltRef, onMouseMove: tiltMove, onMouseLeave: tiltLeave } = useTilt(5);
@@ -17,7 +18,7 @@ export default function ArticleCard({ article, variant = "default" }) {
         onMouseLeave={tiltLeave}
       >
         <div className="card-image-wrap">
-          <SafeImage src={article.image} alt={article.imageAlt || article.headline || ""} className="card-image" fallbackSrc={categoryFallbackImage(article.category)} />
+          <SafeImage src={article.image} alt={articleImageAlt(article)} className="card-image" fallbackSrc={categoryFallbackImage(article.category)} />
           <CategoryTag category={article.category} accent={article.accent} />
         </div>
         <div className="card-body">

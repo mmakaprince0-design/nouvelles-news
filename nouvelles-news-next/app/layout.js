@@ -22,7 +22,7 @@ export const metadata = {
     title: "Nouvelles News",
     description: "Nigeria's biggest stories, explained fast. Your world. Your news.",
     url: SITE_URL,
-    images: [{ url: "/logo-round.png", width: 900, height: 900 }],
+    images: [{ url: "/logo-round.png", width: 900, height: 900, alt: "Nouvelles News logo" }],
   },
   twitter: {
     card: "summary_large_image",

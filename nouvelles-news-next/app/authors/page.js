@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { authorImageAlt } from "@/lib/image-alt";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { AUTHORS } from "@/lib/authors";
@@ -25,7 +26,7 @@ export default function AuthorsPage() {
           {AUTHORS.map((a) => (
             <Link key={a.slug} href={`/authors/${a.slug}/`} style={{ textDecoration: "none", color: "inherit", border: "1px solid #D7DEEE", borderRadius: 20, padding: "1.5rem", background: "#fff", boxShadow: "0 12px 32px rgba(0,16,72,.08)" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={a.photo} alt={a.name} style={{ width: 120, height: 120, borderRadius: "50%", objectFit: "cover", objectPosition: "center 30%", display: "block", border: "4px solid #fff", boxShadow: "0 0 0 2px #D00000" }} />
+              <img src={a.photo} alt={authorImageAlt(a)} style={{ width: 120, height: 120, borderRadius: "50%", objectFit: "cover", objectPosition: "center 30%", display: "block", border: "4px solid #fff", boxShadow: "0 0 0 2px #D00000" }} />
               <h2 style={{ color: "#001048", margin: "1rem 0 .25rem" }}>{a.name}</h2>
               <p style={{ margin: 0, color: "#3B4766" }}>{a.role}</p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: ".4rem", marginTop: "1rem" }}>

@@ -3,6 +3,7 @@ import { useRef } from "react";
 import Link from "next/link";
 import SafeImage from "./SafeImage.jsx";
 import { categoryFallbackImage } from "../lib/article-images";
+import { articleImageAlt } from "../lib/image-alt";
 
 export default function ArticleCarousel({ articles, label }) {
   const trackRef = useRef(null);
@@ -29,7 +30,7 @@ export default function ArticleCarousel({ articles, label }) {
           <Link key={a.id || a.slug} href={`/article/${a.slug}/`} className="swipe-card">
             <SafeImage
               src={a.image}
-              alt={a.imageAlt || a.headline || ""}
+              alt={articleImageAlt(a)}
               className="swipe-card-image"
               fallbackSrc={categoryFallbackImage(a.category)}
             />
