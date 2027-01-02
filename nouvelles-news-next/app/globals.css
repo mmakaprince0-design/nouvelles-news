@@ -855,7 +855,8 @@ button:focus-visible, a:focus-visible, .logo:focus-visible {
 .nouvelles-root.day-mode .hero-headline,
 .nouvelles-root.day-mode .article-hero-content h1,
 .nouvelles-root.day-mode .category-hero-content h1 { color: #001048; }
-.nouvelles-root.day-mode .hero-sub,
+.nouvelles-root.day-mode .hero .dateline-label.on-dark { color: #D00000; font-weight: 700; }
+.nouvelles-root.day-mode .hero-sub { color: #26345E; font-weight: 500; }
 .nouvelles-root.day-mode .article-dek,
 .nouvelles-root.day-mode .newsletter p,
 .nouvelles-root.day-mode .tech-card-body p { color: #3B4766; }

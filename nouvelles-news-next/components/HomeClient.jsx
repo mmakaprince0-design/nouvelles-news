@@ -59,8 +59,8 @@ export default function HomeClient({ articles, videos }) {
       <Nav dark />
       <NewsTicker articles={unique} />
       <section className="hero">
-        <div ref={parallaxRef} className="hero-bg parallax-layer" style={{ backgroundImage: `url(${IMAGES.heroLagos})`, backgroundColor: "#0a1f4d" }} />
-        <div className="hero-scrim" style={{ background: "linear-gradient(180deg,rgba(10,31,77,.35),rgba(10,31,77,.88))" }} />
+        <div ref={parallaxRef} className="hero-bg parallax-layer" style={{ backgroundImage: `url(${IMAGES.heroLagos})` }} />
+        <div className="hero-scrim" />
         <div className="hero-content">
           <Dateline label={today} dark />
           <h1 className="hero-headline">Nigeria&apos;s biggest stories,<br />explained fast.</h1>
