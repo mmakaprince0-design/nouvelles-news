@@ -14,7 +14,6 @@ export const SOCIAL = [
   { label: "Facebook", url: "" },
   { label: "X", url: "https://x.com/Nouvellesnex" },
   { label: "Instagram", url: "" },
-  { label: "TikTok", url: "https://www.tiktok.com/@nouvellesnews651950" },
   { label: "YouTube", url: "https://youtube.com/@nouvellesnewsng" },
   { label: "Telegram", url: "" },
   { label: "WhatsApp", url: "https://whatsapp.com/channel/0029VbEXIM0KwqSXw89bhB1E" },

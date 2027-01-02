@@ -855,7 +855,8 @@ button:focus-visible, a:focus-visible, .logo:focus-visible {
 .nouvelles-root.day-mode .hero-headline,
 .nouvelles-root.day-mode .article-hero-content h1,
 .nouvelles-root.day-mode .category-hero-content h1 { color: #001048; }
-.nouvelles-root.day-mode .hero-sub,
+.nouvelles-root.day-mode .hero .dateline-label.on-dark { color: #D00000; font-weight: 700; }
+.nouvelles-root.day-mode .hero-sub { color: #26345E; font-weight: 500; }
 .nouvelles-root.day-mode .article-dek,
 .nouvelles-root.day-mode .newsletter p,
 .nouvelles-root.day-mode .tech-card-body p { color: #3B4766; }
@@ -884,18 +885,6 @@ button:focus-visible, a:focus-visible, .logo:focus-visible {
 
 .nouvelles-root.day-mode .section-title {
   color: #001048;
-  position: relative;
-  padding-bottom: 14px;
-}
-.nouvelles-root.day-mode .section-title::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 56px;
-  height: 4px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #1058B8, #D00000);
 }
 .nouvelles-root.day-mode .on-dark-btn { border-color: #001048; color: #001048; }
 .nouvelles-root.day-mode .on-dark-btn:hover {
@@ -1662,4 +1651,35 @@ img, video { max-width: 100%; }
     box-shadow: 6px 6px 12px var(--nm-dark), -6px -6px 12px var(--nm-light);
   }
   .weather-section .wx-week { gap: 12px; }
+}
+/* Compact homepage weather strip (Prince request) */
+.weather-section .dateline { margin-bottom: 8px; }
+.weather-section .weather-explorer { grid-template-columns: 300px minmax(0, 1fr); gap: 20px; }
+.weather-section .wx-controls { gap: 8px; margin-bottom: 12px; }
+.weather-section .wx-select { padding: 9px 12px; border-radius: 10px; font-size: 14px; }
+.weather-section .wx-quick { gap: 6px; }
+.weather-section .wx-quick button { min-height: 32px; padding: 5px 11px; font-size: 12.5px; }
+.weather-section .wx-card { border-radius: 18px; padding: 16px 18px; min-height: 132px; }
+.weather-section .wx-sub { margin-bottom: 8px; }
+.weather-section .wx-main { gap: 10px; margin-bottom: 8px; }
+.weather-section .wx-icon { width: 52px; height: 52px; font-size: 27px; }
+.weather-section .wx-temp { font-size: 30px; }
+.weather-section .wx-stats { line-height: 1.45; }
+.weather-section .wx-updated { margin-top: 8px; }
+.weather-section .wx-heading { font-size: 16px; margin: 0 0 8px; }
+.weather-section .wx-weekend { gap: 10px; margin-bottom: 14px; }
+.weather-section .wx-weekend-card { border-radius: 14px; padding: 12px 14px; gap: 2px; }
+.weather-section .wx-day { font-size: 16px; }
+.weather-section .wx-weekend-icon { font-size: 24px; margin: 3px 0 0; }
+.weather-section .wx-weekend-temp { font-size: 18px; }
+.weather-section .wx-week { gap: 8px; }
+.weather-section .wx-day-card { border-radius: 12px; padding: 8px 4px; gap: 2px; font-size: 12px; }
+@media (max-width: 980px) {
+  .weather-section .weather-explorer { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
+@media (max-width: 600px) {
+  .weather-section .wx-weekend { grid-template-columns: repeat(2, 1fr); }
+  .weather-section .wx-week { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .weather-section .wx-card { padding: 14px 16px; }
+  .weather-section .wx-quick button { padding: 5px 10px; }
 }

@@ -90,7 +90,7 @@ export default function WeatherExplorer() {
           {failed ? (
             <p>Weather is unavailable right now. Please try again shortly.</p>
           ) : !weather ? (
-            <p>Loading weather…</p>
+            <p aria-live="polite">Loading {stateName} weather…</p>
           ) : (
             <>
               <div className="wx-head">

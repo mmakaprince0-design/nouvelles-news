@@ -1,4 +1,5 @@
 import originalArticles from "../content/original-articles.json";
+import { ensureArticleImage } from "./article-images";
 
 function formatDate(value) {
   return value
@@ -22,8 +23,7 @@ export function getOriginalArticles() {
       accent: index % 2 === 0 ? "brass" : "wine",
       headline: a.title,
       dek: a.summary || "",
-      image: a.imageUrl || "/logo-round.png",
-      imageCredit: a.imageCredit || "Nouvelles News",
+      ...ensureArticleImage({ image: a.imageUrl, imageCredit: a.imageCredit, category: a.category }),
       author: a.author || "Prince Mmaka",
       authorSlug: a.authorSlug || "editor",
       date: formatDate(a.publishedAt),

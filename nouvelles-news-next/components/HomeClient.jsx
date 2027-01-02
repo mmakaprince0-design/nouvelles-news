@@ -59,8 +59,8 @@ export default function HomeClient({ articles, videos }) {
       <Nav dark />
       <NewsTicker articles={unique} />
       <section className="hero">
-        <div ref={parallaxRef} className="hero-bg parallax-layer" style={{ backgroundImage: `url(${IMAGES.heroLagos})`, backgroundColor: "#0a1f4d" }} />
-        <div className="hero-scrim" style={{ background: "linear-gradient(180deg,rgba(10,31,77,.35),rgba(10,31,77,.88))" }} />
+        <div ref={parallaxRef} className="hero-bg parallax-layer" style={{ backgroundImage: `url(${IMAGES.heroLagos})` }} />
+        <div className="hero-scrim" />
         <div className="hero-content">
           <Dateline label={today} dark />
           <h1 className="hero-headline">Nigeria&apos;s biggest stories,<br />explained fast.</h1>
@@ -103,10 +103,10 @@ export default function HomeClient({ articles, videos }) {
         </section>
       )}
 
-      <section className="section-light weather-section" style={{ paddingTop: "2rem", paddingBottom: "2rem" }}>
+      <section className="section-light weather-section" style={{ paddingTop: "1.25rem", paddingBottom: "1.25rem" }}>
         <ScrollReveal>
           <Dateline label="WEATHER · 36 STATES + FCT" />
-          <h2 className="section-title" style={{ fontSize: "1.6rem" }}>Nigeria weather</h2>
+          <h2 className="section-title" style={{ fontSize: "1.3rem", marginBottom: ".85rem" }}>Nigeria weather</h2>
           <WeatherExplorer />
         </ScrollReveal>
       </section>
