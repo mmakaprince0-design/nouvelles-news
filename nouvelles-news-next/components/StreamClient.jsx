@@ -45,7 +45,7 @@ export default function StreamClient({ videos }) {
             <span className="video-play-badge">▶</span>
           </div>
           <div className="stream-featured-text">
-            <span className="video-genre">Newest · {featured.genre}</span>
+            <span className="video-genre">Latest · {featured.genre}</span>
             <h2>{featured.title}</h2>
             <p>{featured.artist}</p>
             <span className="stream-watch-btn">▶ Watch now</span>
@@ -54,7 +54,7 @@ export default function StreamClient({ videos }) {
       </section>
 
       <section className="section-light">
-        <h2 className="section-title">All videos</h2>
+        <h2 className="section-title">Latest videos</h2>
         <div className="video-grid">
           {list.map((v) => (
             <VideoCard key={v.id} video={v} onPlay={setNowPlaying} />

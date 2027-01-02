@@ -1683,3 +1683,90 @@ img, video { max-width: 100%; }
   .weather-section .wx-card { padding: 14px 16px; }
   .weather-section .wx-quick button { padding: 5px 10px; }
 }
+
+/* Weather widget — dark navy glass card (Prince example, Nouvelles colours) */
+.weather-widget-wrap { max-width: 560px; margin: 0 auto; }
+.wx-controls-compact { margin-bottom: 14px; }
+.wx-glass {
+  position: relative;
+  border-radius: 28px;
+  padding: 26px 28px 20px;
+  color: #FFFFFF;
+  background:
+    radial-gradient(120% 90% at 85% -10%, rgba(63,140,255,.55), rgba(63,140,255,0) 55%),
+    radial-gradient(90% 80% at 0% 110%, rgba(208,0,0,.28), rgba(208,0,0,0) 55%),
+    linear-gradient(155deg, #0A2A6B 0%, #001048 55%, #000A2E 100%);
+  border: 1px solid rgba(255,255,255,.18);
+  box-shadow: 0 24px 50px rgba(0,16,72,.45), 0 0 42px rgba(16,88,184,.35), inset 0 1px 0 rgba(255,255,255,.22);
+  overflow: hidden;
+}
+.wx-glass-msg { margin: 0; padding: 34px 0; text-align: center; color: rgba(255,255,255,.85); }
+.wx-glass-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.wx-glass-temp { font-family: 'Fraunces', serif; font-size: 76px; line-height: .95; font-weight: 600; }
+.wx-glass-temp span { font-size: 30px; vertical-align: top; color: #BFD8FF; }
+.wx-glass-place { display: flex; flex-direction: column; gap: 3px; text-align: right; padding-top: 8px; }
+.wx-glass-place strong { font-size: 19px; }
+.wx-glass-place span { color: rgba(255,255,255,.82); font-size: 14px; }
+.wx-glass-hilo { color: #BFD8FF !important; font-size: 13px !important; }
+.wx-glass-icon { text-align: center; font-size: 96px; line-height: 1.15; margin: 2px 0 0; filter: drop-shadow(0 14px 22px rgba(0,0,0,.45)); }
+.wx-glass-stats { text-align: center; color: rgba(255,255,255,.85); font-size: 13.5px; margin-bottom: 16px; }
+.wx-hourly {
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px;
+  background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.16);
+  border-radius: 18px; padding: 12px 10px; backdrop-filter: blur(8px);
+}
+.wx-hour { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12.5px; }
+.wx-hour-time { color: rgba(255,255,255,.75); font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+.wx-hour-icon { font-size: 20px; }
+.wx-hour-rain { color: #BFD8FF; font-size: 11px; }
+.wx-glass-updated { text-align: center; margin-top: 12px; font-size: 11px; color: rgba(255,255,255,.55); font-family: 'JetBrains Mono', monospace; }
+.wx-week-compact { margin-top: 14px; }
+@media (max-width: 560px) {
+  .wx-glass { padding: 20px 18px 16px; border-radius: 24px; }
+  .wx-glass-temp { font-size: 58px; }
+  .wx-glass-icon { font-size: 72px; }
+  .wx-hourly { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Swipe article carousel — full-bleed image cards, navy gradient (Nouvelles) */
+.swipe-wrap { position: relative; }
+.swipe-track {
+  display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
+  padding: 4px 48px 14px 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.swipe-track::-webkit-scrollbar { display: none; }
+.swipe-card {
+  position: relative; flex: 0 0 min(82%, 420px); aspect-ratio: 4 / 5;
+  max-height: 520px; border-radius: 22px; overflow: hidden; scroll-snap-align: start;
+  background: #001048; color: #FFFFFF; text-decoration: none;
+  box-shadow: 0 18px 38px rgba(0,16,72,.28);
+}
+.swipe-card-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.swipe-card-scrim {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(0,16,72,.18) 0%, rgba(0,16,72,0) 38%, rgba(0,10,46,.72) 68%, rgba(0,10,46,.96) 100%);
+}
+.swipe-chip {
+  position: absolute; top: 16px; left: 16px; z-index: 2;
+  background: #D00000; color: #FFFFFF; font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+  padding: 6px 12px; border-radius: 999px;
+}
+.swipe-card-text {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+  display: flex; flex-direction: column; gap: 8px; padding: 22px;
+}
+.swipe-card-text strong { font-family: 'Fraunces', serif; font-size: clamp(24px, 5.4vw, 34px); line-height: 1.12; }
+.swipe-card-dek {
+  color: rgba(255,255,255,.88); font-size: 14.5px; line-height: 1.45;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+}
+.swipe-card-meta { color: #BFD8FF; font-size: 12.5px; font-family: 'JetBrains Mono', monospace; }
+.swipe-next {
+  position: absolute; right: 2px; top: 46%; z-index: 3;
+  width: 46px; height: 46px; border-radius: 50%; border: none; cursor: pointer;
+  background: #D00000; color: #FFFFFF; font-size: 20px; line-height: 1;
+  box-shadow: 0 10px 24px rgba(208,0,0,.4);
+}
+.swipe-next:hover, .swipe-next:focus-visible { background: #001048; outline: 2px solid #FFFFFF; outline-offset: 2px; }
+@media (min-width: 900px) { .swipe-card { flex-basis: 380px; } }

@@ -10,12 +10,18 @@ export const IMAGES = {
 
 export const CATEGORIES = ["Politics", "Business", "Sports", "Entertainment", "Lifestyle", "Health", "Technology"];
 
-/* NouvellesPlay — entertainment/music videos (YouTube embeds, official channels where available). */
+/* Watch — real videos from the Nouvelles News YouTube channel
+   (@NouvellesNewsNG). Titles verified via YouTube oEmbed 2027-01-02. */
+export const YOUTUBE_CHANNEL = "https://www.youtube.com/@NouvellesNewsNG";
 export const VIDEOS = [
-  { id: "421w1j87fEM", title: "Last Last (Official Music Video)", artist: "Burna Boy", genre: "Afrobeats Music", duration: "3:24" },
-  { id: "WcIcVapfqXw", title: "Calm Down (with Selena Gomez)", artist: "Rema", genre: "Afrobeats Music", duration: "3:59" },
-  { id: "jipQpjUA_o8", title: "Essence (Official Video) ft. Tems", artist: "Wizkid", genre: "Afrobeats Music", duration: "4:11" },
-  { id: "fXl5dPuiJa0", title: "Joha (Official Video)", artist: "Asake", genre: "Afrobeats Music", duration: "3:12" },
+  { id: "68qL53qIHyY", title: "Learn These 3 Digital Skills in 2027", artist: "Nouvelles News", genre: "Technology", duration: "0:53" },
+  { id: "qY6oKQAAMIo", title: "Cover Your Food. Block Lassa Fever", artist: "Nouvelles News", genre: "Health", duration: "0:50" },
+  { id: "R6SOVotOr4k", title: "SEYI ON BAIL — 3 DEAD · Tinubu: \"don't turn back\" · ₦21tn borrowing?", artist: "Nouvelles News", genre: "Top Stories", duration: "Short" },
+  { id: "cOagHDPh-WE", title: "₦21 Trillion Borrowing? Tinubu Countdown", artist: "Nouvelles News", genre: "Top Stories", duration: "Short" },
+  { id: "0w1h8BtOOTU", title: "3 Dead at Lagos Concert? Seyi Vibez Reports to Police", artist: "Nouvelles News", genre: "Top Stories", duration: "Short" },
+  { id: "uAyzD5zWcR4", title: "₦69 Trillion Budget? JAMB Deadline", artist: "Nouvelles News", genre: "Top Stories", duration: "Short" },
+  { id: "NRqqE1Is25g", title: "4 Dead in Owerri · ₦68tn Budget · MTN 5G Deal", artist: "Nouvelles News", genre: "Top Stories", duration: "Short" },
+  { id: "r7_R6axJbXA", title: "12 Dead in Ebonyi · Atiku Subsidy Pledge · $2bn World Bank Loans", artist: "Nouvelles News", genre: "Top Stories", duration: "Short" },
 ];
 
 export function videoThumb(id) {
